@@ -24,3 +24,6 @@ data/*
 Thumbs.db
 .vscode/
 .idea/
+
+# TypeScript incremental build cache
+frontend/tsconfig.tsbuildinfo

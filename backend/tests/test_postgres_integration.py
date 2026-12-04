@@ -1,5 +1,7 @@
 from types import SimpleNamespace
 from uuid import uuid4
+from threading import Barrier, local
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 from fastapi import FastAPI
@@ -25,9 +27,11 @@ from backend.app.db.models import (
     Paper,
     ResearchRun,
     ResearchRunPaper,
+    TraceEvent,
 )
-from backend.app.db.session import engine, get_db
+from backend.app.db.session import SessionLocal, engine, get_db
 from backend.app.routers import research as research_router
+from backend.app.services import trace_service
 from backend.app.retrieval.retriever import RetrievedEvidence
 
 
@@ -572,3 +576,144 @@ def test_postgres_resume_persists_human_checkpoint_decision(
     assert persisted.checkpoint_id == "checkpoint-persisted"
     assert persisted.decision == decision
     assert persisted.comment == "Persist this feedback"
+
+
+def test_postgres_concurrent_resume_claim_persists_one_decision(
+    monkeypatch,
+):
+    run_id = str(uuid4())
+    thread_id = str(uuid4())
+    with SessionLocal.begin() as setup_session:
+        setup_session.add(ResearchRun(
+            id=run_id,
+            question="Concurrent resume",
+            status="running",
+            thread_id=thread_id,
+        ))
+    initial_snapshot_barrier = Barrier(2)
+    request_local = local()
+    checkpoint_config = {
+        "configurable": {
+            "thread_id": thread_id,
+            "checkpoint_ns": "review",
+            "checkpoint_id": "concurrent-checkpoint",
+        }
+    }
+
+    class FakeGraph:
+        def get_state(self, config):
+            assert config == {"configurable": {"thread_id": thread_id}}
+            request_local.snapshot_calls = getattr(request_local, "snapshot_calls", 0) + 1
+            if request_local.snapshot_calls == 1:
+                initial_snapshot_barrier.wait(timeout=10)
+            return SimpleNamespace(
+                values={"thread_id": thread_id},
+                interrupts=[SimpleNamespace(value={"type": "human_review"})],
+                config=checkpoint_config,
+            )
+
+        def invoke(self, command, config):
+            assert command.resume["decision"] == "approved"
+            return {
+                "question": "Concurrent resume",
+                "thread_id": thread_id,
+                "paper_ids": [],
+                "top_k": 5,
+                "status": "completed",
+                "trace": [],
+            }
+
+    monkeypatch.setattr(
+        research_router,
+        "build_research_graph",
+        lambda request_db, checkpointer: FakeGraph(),
+    )
+    app = FastAPI()
+    app.state.checkpointer_resources = SimpleNamespace(saver=object())
+    app.include_router(research_router.router)
+
+    def database_session():
+        with SessionLocal() as session:
+            yield session
+
+    app.dependency_overrides[get_db] = database_session
+
+    def submit_resume():
+        with TestClient(app) as client:
+            return client.post(
+                f"/research/runs/{run_id}/resume",
+                json={"decision": "approved", "feedback": "concurrent"},
+            )
+
+    try:
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            responses = list(executor.map(lambda _: submit_resume(), range(2)))
+        assert sorted(response.status_code for response in responses) == [200, 409]
+        with SessionLocal() as session:
+            decisions = session.scalars(
+                select(HumanCheckpointDecision).where(
+                    HumanCheckpointDecision.research_run_id == run_id
+                )
+            ).all()
+            persisted_run = session.get(ResearchRun, run_id)
+        assert len(decisions) == 1
+        assert decisions[0].thread_id == thread_id
+        assert decisions[0].decision == "approved"
+        assert persisted_run.status == "completed"
+    finally:
+        with SessionLocal.begin() as session:
+            run_row = session.get(ResearchRun, run_id)
+            if run_row is not None:
+                session.delete(run_row)
+
+
+def test_postgres_concurrent_trace_writes_reconcile_sequences():
+    run_id = str(uuid4())
+    with SessionLocal.begin() as setup_session:
+        setup_session.add(
+            ResearchRun(
+                id=run_id,
+                question="Concurrent trace writes",
+                status="running",
+                thread_id=run_id,
+            )
+        )
+    events = [
+        {
+            "thread_id": run_id,
+            "stage": "planner",
+            "status": "started",
+            "timestamp": f"2026-11-25T03:00:0{index}+00:00",
+            "message": f"Concurrent event {index}",
+            "metadata": {},
+        }
+        for index in range(2)
+    ]
+    duplicate = {
+        "thread_id": run_id,
+        "stage": "retriever",
+        "status": "started",
+        "timestamp": "2026-11-25T03:01:00+00:00",
+        "message": "Same event",
+        "metadata": {},
+    }
+
+    def persist(event):
+        return trace_service.persist_trace_events(
+            run_id,
+            [event],
+            bind=engine,
+        )
+
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        list(executor.map(persist, events + [duplicate, duplicate]))
+    with SessionLocal() as session:
+        rows = session.scalars(
+            select(TraceEvent)
+            .where(TraceEvent.research_run_id == run_id)
+            .order_by(TraceEvent.sequence)
+        ).all()
+    assert [row.sequence for row in rows] == [1, 2, 3]
+    assert sum(row.payload["message"] == "Same event" for row in rows) == 1
+    with SessionLocal.begin() as session:
+        session.delete(session.get(ResearchRun, run_id))

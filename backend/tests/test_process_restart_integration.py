@@ -91,6 +91,11 @@ def build_route_graph(db, checkpointer=None):
                 os._exit(73)
             return graph.invoke(graph_input, *args, **kwargs)
 
+        def stream(self, graph_input, *args, **kwargs):
+            if isinstance(graph_input, Command):
+                os._exit(73)
+            return graph.stream(graph_input, *args, **kwargs)
+
     return CrashBeforeResume()
 
 
@@ -692,6 +697,15 @@ def test_http_recovers_decision_after_process_dies_before_graph_resume(
             assert recovered_response["draft_answer"] == (
                 "The fixture supports this answer [E1]."
             )
+        trace_response = get_json(
+            f"{recovery_urls[0]}/research/runs/{run_id}/trace"
+        )
+        assert trace_response["thread_id"] == thread_id
+        trace_sequences = [event["sequence"] for event in trace_response["events"]]
+        assert trace_sequences == sorted(set(trace_sequences))
+        assert any(event["stage"] == "planner" for event in trace_response["events"])
+        assert any(event["stage"] == "human_checkpoint" for event in trace_response["events"])
+        assert any(event["event_type"] == "run_started" for event in trace_response["events"])
 
         checkpointer_url = make_url(schema_url).set(
             drivername="postgresql"

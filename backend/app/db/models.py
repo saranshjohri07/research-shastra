@@ -322,6 +322,11 @@ class Note(Base):
     __tablename__ = "notes"
 
     id: Mapped[str] = mapped_column(Uuid(as_uuid=False), primary_key=True, default=lambda: str(uuid4()))
+    chunk_id: Mapped[str | None] = mapped_column(
+        Uuid(as_uuid=False),
+        ForeignKey("chunks.id", ondelete="SET NULL"),
+        nullable=True,
+    )
     paper_id: Mapped[str | None] = mapped_column(
         Uuid(as_uuid=False),
         ForeignKey("papers.id", ondelete="CASCADE"),
@@ -350,6 +355,7 @@ class Note(Base):
             "paper_id IS NOT NULL OR conversation_id IS NOT NULL OR research_run_id IS NOT NULL",
             name="ck_notes_context",
         ),
+        Index("ix_notes_chunk_id", "chunk_id"),
     )
 
 

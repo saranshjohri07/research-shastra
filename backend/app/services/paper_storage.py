@@ -4,6 +4,7 @@ from uuid import uuid4
 from fastapi import UploadFile
 
 from ..config import get_settings
+from ..db.models import Paper
 
 
 settings = get_settings()
@@ -33,3 +34,13 @@ async def save_pdf(upload: UploadFile) -> dict[str, str | int]:
         "stored_path": str(stored_path),
         "size_bytes": len(content),
     }
+
+
+def resolve_stored_pdf(paper: Paper) -> Path:
+    storage_root = Path(get_settings().upload_dir).resolve()
+    resolved_path = Path(paper.file_path).resolve()
+    if not resolved_path.is_relative_to(storage_root):
+        raise ValueError("Stored PDF path is outside the configured storage root")
+    if not resolved_path.is_file():
+        raise FileNotFoundError("Stored PDF is missing")
+    return resolved_path

@@ -9,6 +9,7 @@ from sqlalchemy import select
 from ..agents.workflow import build_research_graph
 from ..db.models import HumanCheckpointDecision, ResearchRun
 from ..db.session import SessionLocal
+from .trace_service import iter_graph_execution, record_lifecycle_event
 
 
 logger = logging.getLogger(__name__)
@@ -41,6 +42,8 @@ def recover_pending_research_runs(checkpointer: BaseCheckpointSaver) -> None:
 
 
 def _recover_run(run_id: str, checkpointer: BaseCheckpointSaver) -> bool:
+    recovered_thread_id = None
+    recovered_status = None
     with SessionLocal.begin() as db:
         run = db.scalar(
             select(ResearchRun)
@@ -65,6 +68,7 @@ def _recover_run(run_id: str, checkpointer: BaseCheckpointSaver) -> bool:
             )
         decision = decisions[0]
         thread_id = run.thread_id
+        recovered_thread_id = thread_id
         if not isinstance(thread_id, str) or not thread_id.strip():
             raise ResearchRecoveryError(
                 "Research run has no valid persisted thread_id"
@@ -113,20 +117,33 @@ def _recover_run(run_id: str, checkpointer: BaseCheckpointSaver) -> bool:
                 raise ResearchRecoveryError(
                     "Pending human review does not match the persisted decision checkpoint"
                 )
-            result = dict(
-                graph.invoke(
-                    Command(
-                        resume={
-                            "decision": decision.decision,
-                            "feedback": decision.comment,
-                        }
-                    ),
-                    config=config,
-                )
-            )
+            result = {}
+            for kind, value in iter_graph_execution(
+                graph,
+                Command(
+                    resume={
+                        "decision": decision.decision,
+                        "feedback": decision.comment,
+                    }
+                ),
+                config,
+                run.id,
+                bind=db.get_bind(),
+            ):
+                if kind == "result":
+                    result = value
         elif snapshot.values.get("user_decision") == expected_user_decision:
             if snapshot.next:
-                result = dict(graph.invoke(None, config=config))
+                result = {}
+                for kind, value in iter_graph_execution(
+                    graph,
+                    None,
+                    config,
+                    run.id,
+                    bind=db.get_bind(),
+                ):
+                    if kind == "result":
+                        result = value
             else:
                 result = dict(snapshot.values)
         else:
@@ -165,6 +182,16 @@ def _recover_run(run_id: str, checkpointer: BaseCheckpointSaver) -> bool:
             )
 
         persist_graph_result(run, result)
+        recovered_status = run.status
+    if recovered_thread_id is not None:
+        record_lifecycle_event(
+            run_id,
+            recovered_thread_id,
+            "run_completed" if recovered_status != "failed" else "error",
+            "Research run recovery reached a terminal state",
+            status="failed" if recovered_status == "failed" else "completed",
+            metadata={"status": recovered_status, "phase": "recovery"},
+        )
     return True
 
 
@@ -230,5 +257,17 @@ def _record_recovery_error(run_id: str, error: Exception) -> None:
             )
             if run is not None:
                 run.error = f"Research run recovery pending: {error}"
+                thread_id = run.thread_id
+            else:
+                thread_id = None
+        if thread_id:
+            record_lifecycle_event(
+                run_id,
+                thread_id,
+                "error",
+                "Research run recovery remains pending",
+                status="failed",
+                metadata={"error": str(error), "phase": "recovery"},
+            )
     except Exception:
         logger.exception("Unable to persist recovery error for research run %s", run_id)

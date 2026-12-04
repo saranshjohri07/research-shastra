@@ -34,6 +34,18 @@
     --input: 220 13% 88%;
     --ring: 222 47% 31%;
 
+    /* Academic restrained status tokens */
+    --status-completed: 152 57% 42%;
+    --status-completed-bg: 149 80% 96%;
+    --status-running: 222 47% 31%;
+    --status-running-bg: 222 47% 95%;
+    --status-review: 38 92% 50%;
+    --status-review-bg: 48 96% 96%;
+    --status-flagged: 0 72% 51%;
+    --status-flagged-bg: 0 86% 97%;
+    --status-pending: 220 10% 46%;
+    --status-pending-bg: 220 15% 94%;
+
     --radius: 0.5rem;
   }
 }

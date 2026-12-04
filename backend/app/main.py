@@ -8,6 +8,7 @@ from .errors import unhandled_exception_handler
 from .logging_config import configure_logging
 from .routers.conversations import router as conversations_router
 from .routers.health import router as health_router
+from .routers.notes import router as notes_router
 from .routers.papers import router as papers_router
 from .routers.research import router as research_router
 from .checkpointer import build_checkpointer, close_checkpointer
@@ -57,3 +58,4 @@ app.include_router(health_router)
 app.include_router(papers_router)
 app.include_router(research_router)
 app.include_router(conversations_router)
+app.include_router(notes_router)

@@ -11,6 +11,11 @@ import type {
   UploadPaperResponse,
   ResearchQueryRequest,
   ResearchQueryResponse,
+  ResearchRunSummary,
+  GraphResearchResponse,
+  TraceEventItem,
+  NoteResponse,
+  WorkspaceStats,
   ApiError,
 } from "@/types/api";
 
@@ -119,4 +124,49 @@ export async function queryResearch(
     "/research/query",
     request,
   );
+}
+
+/** GET /research/runs — list recent research runs */
+export async function listResearchRuns(limit = 20, offset = 0): Promise<ResearchRunSummary[]> {
+  return get<ResearchRunSummary[]>(`/research/runs?limit=${limit}&offset=${offset}`);
+}
+
+/** GET /research/runs/{id} — get full persisted research run */
+export async function getResearchRun(runId: string): Promise<GraphResearchResponse> {
+  return get<GraphResearchResponse>(`/research/runs/${runId}`);
+}
+
+/** GET /research/runs/{id}/trace — get trace events for a run */
+export async function getResearchTrace(
+  runId: string,
+  afterSequence = 0,
+): Promise<{ research_run_id: string; thread_id: string | null; events: TraceEventItem[] }> {
+  return get<{ research_run_id: string; thread_id: string | null; events: TraceEventItem[] }>(
+    `/research/runs/${runId}/trace?after_sequence=${afterSequence}`,
+  );
+}
+
+/** GET /notes — list notes */
+export async function listNotes(limit = 50, offset = 0): Promise<NoteResponse[]> {
+  return get<NoteResponse[]>(`/notes?limit=${limit}&offset=${offset}`);
+}
+
+/** Aggregated workspace stats for the dashboard */
+export async function getWorkspaceStats(): Promise<WorkspaceStats> {
+  const [papersResult, runsResult, notesResult] = await Promise.allSettled([
+    listPapers(),
+    listResearchRuns(100),
+    listNotes(100),
+  ]);
+
+  const paperCount = papersResult.status === "fulfilled" ? papersResult.value.length : 0;
+  const runCount = runsResult.status === "fulfilled" ? runsResult.value.length : 0;
+  const noteCount = notesResult.status === "fulfilled" ? notesResult.value.length : 0;
+
+  return {
+    paperCount,
+    runCount,
+    noteCount,
+    collectionCount: 0, // Collections router forthcoming in Milestone 6
+  };
 }

@@ -1,6 +1,7 @@
 from pathlib import Path
 
-from fastapi import APIRouter, Depends, File, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
+from fastapi.responses import FileResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -10,7 +11,7 @@ from ..ingestion.pdf_extractor import extract_pdf
 from ..schemas.papers import PaperResponse
 from ..services.indexing_service import index_paper
 from ..services.paper_service import create_paper_record
-from ..services.paper_storage import save_pdf
+from ..services.paper_storage import resolve_stored_pdf, save_pdf
 
 
 router = APIRouter(prefix="/papers", tags=["papers"])
@@ -53,3 +54,28 @@ async def upload_paper(
         "indexing_status": "complete",
         "file_path": paper.file_path,
     }
+
+
+@router.get("/{paper_id}/pdf")
+def get_paper_pdf(
+    paper_id: str,
+    db: Session = Depends(get_db),
+) -> FileResponse:
+    paper = db.get(Paper, paper_id)
+    if paper is None:
+        raise HTTPException(status_code=404, detail="Paper not found")
+    try:
+        path = resolve_stored_pdf(paper)
+    except FileNotFoundError as error:
+        raise HTTPException(status_code=404, detail="Paper PDF not found") from error
+    except ValueError as error:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Stored paper path is invalid",
+        ) from error
+    return FileResponse(
+        path,
+        media_type="application/pdf",
+        filename=paper.filename,
+        content_disposition_type="inline",
+    )
