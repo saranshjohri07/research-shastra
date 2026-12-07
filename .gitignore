@@ -18,6 +18,10 @@ node_modules/
 # Local runtime/data
 data/*
 !data/.gitkeep
+backend/data/chroma/*
+backend/data/uploads/*
+!backend/data/chroma/.gitkeep
+!backend/data/uploads/.gitkeep
 
 # OS / editors
 .DS_Store

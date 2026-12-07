@@ -110,9 +110,14 @@ def test_lifespan_initializes_and_closes(monkeypatch):
     app = FastAPI()
     lifecycle = {"started": False, "recovered": False, "closed": False}
 
-    monkeypatch.setattr(main_module, "get_settings", lambda: SimpleNamespace(
-        database_url="postgresql+psycopg://user:pass@localhost:5432/db"
-    ))
+    class SettingsMock:
+        database_url = "postgresql+psycopg://user:pass@localhost:5432/db"
+
+        @property
+        def normalized_database_url(self):
+            return self.database_url.replace("postgresql+psycopg://", "postgresql://", 1)
+
+    monkeypatch.setattr(main_module, "get_settings", lambda: SettingsMock())
     monkeypatch.setattr(
         main_module,
         "build_checkpointer",
@@ -145,9 +150,14 @@ def test_lifespan_initializes_and_closes(monkeypatch):
 def test_lifespan_startup_failure_propagates(monkeypatch):
     app = FastAPI()
 
-    monkeypatch.setattr(main_module, "get_settings", lambda: SimpleNamespace(
-        database_url="postgresql://user:pass@localhost:5432/db"
-    ))
+    class SettingsMock:
+        database_url = "postgresql://user:pass@localhost:5432/db"
+
+        @property
+        def normalized_database_url(self):
+            return self.database_url
+
+    monkeypatch.setattr(main_module, "get_settings", lambda: SettingsMock())
     monkeypatch.setattr(
         main_module,
         "build_checkpointer",

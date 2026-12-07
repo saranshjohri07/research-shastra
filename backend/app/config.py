@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     embedding_model: str = "BAAI/bge-base-en-v1.5"
     retrieval_min_similarity: float = Field(default=0.25, ge=0.0, le=1.0)
     database_url: str = (
-        "postgresql+psycopg://researchshastra:researchshastra_dev"
+        "postgresql://researchshastra:researchshastra_dev"
         "@127.0.0.1:5432/researchshastra"
     )
     chroma_path: str = "./data/chroma"
@@ -31,6 +31,16 @@ class Settings(BaseSettings):
         if isinstance(value, str):
             return [origin.strip() for origin in value.split(",") if origin.strip()]
         return value
+
+    @property
+    def normalized_database_url(self) -> str:
+        """Return database URL normalized for psycopg driver."""
+        url = self.database_url
+        if url.startswith("postgres://"):
+            url = url.replace("postgres://", "postgresql://", 1)
+        elif url.startswith("postgresql+psycopg://"):
+            url = url.replace("postgresql+psycopg://", "postgresql://", 1)
+        return url
 
 
 @lru_cache
