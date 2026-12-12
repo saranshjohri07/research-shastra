@@ -1,0 +1,942 @@
+{
+  "dataset": "researchshastra_pilot_v1",
+  "generation_results": [
+    {
+      "question_id": "Q01",
+      "paper_scope": [
+        "174197a6-3a61-40de-a554-39b96c6b9ca3"
+      ],
+      "answerable": true,
+      "answer": "QASPER contains 5,049 questions over 1,585 research papers.",
+      "abstention_reason": null,
+      "citations": [
+        {
+          "evidence_id": "E1",
+          "chunk_id": "0476cd64-3034-584f-b402-68b628dd533d",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "page_start": 4,
+          "page_end": 5,
+          "section": "4.4 Results"
+        },
+        {
+          "evidence_id": "E2",
+          "chunk_id": "934bced1-c794-5013-a50a-7e8f3c844b72",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "page_start": 2,
+          "page_end": 2,
+          "section": "4.4 Results"
+        },
+        {
+          "evidence_id": "E3",
+          "chunk_id": "6ec6fcdd-06f4-5bf8-96e4-3feb2fab1792",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "section": "4.4 Results"
+        },
+        {
+          "evidence_id": "E4",
+          "chunk_id": "d77ec917-17b1-5803-a218-fdf4c1e7de4a",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "page_start": 1,
+          "page_end": 2,
+          "section": "4.4 Results"
+        },
+        {
+          "evidence_id": "E5",
+          "chunk_id": "ede6998d-4a97-5b6f-ad0b-1a820cfea19e",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "page_start": 8,
+          "page_end": 8,
+          "section": "6 Related Work"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "chunk_id": "0476cd64-3034-584f-b402-68b628dd533d",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "chunk_index": 15,
+          "page_start": 4,
+          "page_end": 5,
+          "section": "4.4 Results",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "similarity": 0.7253379821777344,
+          "text": "5.8%) of the\nanswers were correct. 98% of the questions had at\nleast one correct answer, and 77% had most of the\nanswers correct.\n4 Modeling Q ASPER\nThis section explains the task, evaluation metrics,\nand a model addressing QASPER tasks.\n4.1 Task Setup\nWe formally de\ufb01ne the QASPER tasks as follows:\nGiven a paper, and a question about it, the primary\ntask is to determine if the question is answerable,\nand output a predicted answer, that is one or more\nspans in the full-text of the paper, yes, no or other\nfree-form text. A system built for this will be eval-\n4603\nuated based on the correctness of the predicted\nanswer measured against the reference answers.\nSince QASPER also provides labeled evidence for\nall questions, the system may also use auxiliary\nsupervision provided by the evidence.\nOne such auxiliary task is to predict the evidence\nrequired for the question. The inputs are the same\nas that of the primary task, but the outputs are\nexpected to be one or more paragraphs in the full-\ntext, \ufb01gures, or tables, and they will be evaluated\nagainst labeled evidence spans.\nEvaluation metrics As an automatic proxy for\nthe measure of correctness of all types of answers,\nwe use the span-level F1 measure proposed by Ra-\njpurkar et al. (2016). We convert answers that\nare multiple selected spans into single comma-\nseparated strings. For questions with multiple ref-\nerence answers, we compute the max span- F1 of\nthe predictions over all the references. We evaluate"
+        },
+        {
+          "evidence_id": "E2",
+          "chunk_id": "934bced1-c794-5013-a50a-7e8f3c844b72",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "chunk_index": 6,
+          "page_start": 2,
+          "page_end": 2,
+          "section": "4.4 Results",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "similarity": 0.7225632667541504,
+          "text": "nnotators were asked to select text, tables, or\n\ufb01gures as evidence required for answering the ques-\ntions. 55.5% of the questions require evidence from\nmultiple paragraphs in the paper and 13% require\ntables or \ufb01gures. To the best of our knowledge,\nQASPER is the \ufb01rst QA dataset in the academic\nresearch domain focusing on entire papers, and not\njust abstracts.\nTo quantify the dif\ufb01culty of the tasks inQASPER ,\nwe apply state-of-the-art document-level Trans-\nformer (Vaswani et al., 2017) models to the tasks\nof selecting evidence and generating answers, and\nshow that the best model performance lags behind\nhumans by 27 F1 points at answering questions\nfrom entire papers, and 32 F1 points at selecting\nthe paragraphs that provide evidence to answer the\nquestions, indicating that these are both unsolved\nproblems. Additionally, we experiment with ora-\ncles that answer questions from gold evidence and\n\ufb01nd that better pretraining and domain-adaptation\nmight be helpful.\n2 Building the Q ASPER Dataset\nWe now describe our process for constructing the\ndataset. We began with a set of open-access NLP\npapers, recruited NLP practitioners who are regu-\nlar readers of research papers, and designed two\ndifferent data collection interfaces: one for collect-\ning follow-up questions given titles and abstracts,\nand another for obtaining evidence and answers to\nthose questions.\n2.1 Papers\nWe \ufb01ltered S2ORC (Lo et al., 2020),2 a collection\nof machine-readable full text for open-access pa-"
+        },
+        {
+          "evidence_id": "E3",
+          "chunk_id": "6ec6fcdd-06f4-5bf8-96e4-3feb2fab1792",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "chunk_index": 11,
+          "page_start": 3,
+          "page_end": 3,
+          "section": "4.4 Results",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "similarity": 0.7199121713638306,
+          "text": "ground\nknowledge, we provided additional training before\nletting them work on the task.\n3 Q ASPER Analysis\nTable 1 provides representative examples from\nQASPER categorized by question, answer, and ev-\nidence types, which we describe here in greater\ndetail.\nQuestion types We \ufb01rst analyze whether our an-\nnotation setup results in questions that are anchored\nin the context of the papers. To answer this ques-\ntion, we manually7 categorized a set of 200 ques-\ntions as being applicable to most papers in the\ndomain (general) vs. being applicable only to the\npaper that the question is written about (speci\ufb01c).\nTable 1 shows that most of the questions (67%)\nare speci\ufb01c to the papers they are written about.\nThis result indicates the advantage of viewing the\nQASPER task as a question answering problem, in-\nstead of an information extraction problem since a\n\ufb01xed schema would not be able to handle the long\ntail of paper-speci\ufb01c information needs.\nAnswer types As shown in Table 1, most of the\nanswers in the dataset are extractive. The average\nlength of the extractive answers is 14.4 words (in-\ncluding all spans), and that of abstractive spans is\n15.6 words.\nEvidence types Evidence can include one or\nmore paragraphs from the paper, a \ufb01gure, or a ta-\nble, or a combination of these. Table 1 shows the\ndistribution of these types. Among the answerable\nquestions with text-only evidence, 55.5% of the\nanswers have multi-paragraph evidence (Figure 1\nis one example). Unanswerable questions do not"
+        },
+        {
+          "evidence_id": "E4",
+          "chunk_id": "d77ec917-17b1-5803-a218-fdf4c1e7de4a",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "chunk_index": 5,
+          "page_start": 1,
+          "page_end": 2,
+          "section": "4.4 Results",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "similarity": 0.7175726890563965,
+          "text": "he answer, if present, is identi\ufb01ed in the rest\nof the paper, along with evidence required to ar-\nrive at it. This setup results in questions requiring\nmore complex document-level reasoning than prior\ndatasets, because (i) abstracts provide rich prompts\nfor questions that can be asked as follow-up and\n(ii) academic research papers naturally trigger ques-\n1Loosely derived from Question Answering over Scien-\nti\ufb01c Research Papers. The dataset, baseline code, and other\ninformation about the project can be found at https://\nallenai.org/project/qasper.\n4600\ntions by their target readers that require supporting\nor refuting claims. This evidence may be spread\nacross the paper, including tables and \ufb01gures, often\nresulting in complex entailment problems. The ex-\nample in Figure 1 illustrates one such case where\nwe need to retrieve information from paragraphs in\nthree different sections to answer the question.\nQASPER contains 5,049 questions over 1,585\nnatural language processing (NLP) papers, asked\nby regular readers of NLP papers, and answered by\na separate set of NLP practitioners. Each paper has\nan average of 3.2 questions, up to a maximum of\n12 questions for a single paper. In addition to pro-\nviding answers when the questions are answerable,\nthe annotators were asked to select text, tables, or\n\ufb01gures as evidence required for answering the ques-\ntions. 55.5% of the questions require evidence from\nmultiple paragraphs in the paper and 13% require"
+        },
+        {
+          "evidence_id": "E5",
+          "chunk_id": "ede6998d-4a97-5b6f-ad0b-1a820cfea19e",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "chunk_index": 29,
+          "page_start": 8,
+          "page_end": 8,
+          "section": "6 Related Work",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "similarity": 0.7030708193778992,
+          "text": "estions\nfrom PubMed paper titles answered from the\nconclusion sections of the corresponding abstracts.\nBioAsq benchmarks (Balikas et al., 2013; Nentidis\net al., 2018; Krallinger et al., 2020) focus on\nopen-domain QA over PubMed abstracts. Like\nQASPER , BioAsq answers can take different forms\n(e.g., yes/no, extracted span(s)). QASPER differs\nfrom BioAsq in that questions are grounded in a\nsingle paper of interest. Furthermore, QASPER\nuses the paper full text, not just the abstract. To\nthe best of our knowledge, QASPER is the \ufb01rst\ninformation-seeking QA dataset in a computer\nscience domain, while most prior work using\nacademic research papers has been in biomedicine.\nFurthermore, with over 5K annotated questions,\nQASPER is also larger than other comparable\nhuman-annotated QA datasets \u2013 PubmedQA and\nBioAsq contain 1K and 3.2K questions, respec-\ntively. Finally, QASPER poses a challenging full\ndocument-level task while other related datasets\nare abstract-level. Beyond the domain of academic\nresearch, realistic QA datasets have also been built\nin the privacy policy domain (Ravichander et al.,\n2019; Ahmad et al., 2020). These tasks are similar\nto our evidence selection task."
+        }
+      ],
+      "retrieval_latency_ms": 841.1978000076488,
+      "generation_latency_ms": 0.001200009137392044,
+      "end_to_end_latency_ms": 841.199400019832,
+      "supported": true,
+      "expected_answerability": "answerable",
+      "reference_answer": "5,049 questions across 1,585 NLP papers.",
+      "reference_abstention_reason": null
+    },
+    {
+      "question_id": "Q02",
+      "paper_scope": [
+        "174197a6-3a61-40de-a554-39b96c6b9ca3"
+      ],
+      "answerable": true,
+      "answer": "QASPER used two distinct crowds: one group of annotators wrote the questions after seeing only the paper\u2019s title and abstract (they were instructed to ask questions that could not be answered from those parts), and a separate group of annotators was later assigned the same papers together with the written questions to provide answers and select supporting evidence from the full text, tables, or figures.",
+      "abstention_reason": null,
+      "citations": [
+        {
+          "evidence_id": "E1",
+          "chunk_id": "b357603d-0aee-57f6-ad1f-a832edd2b36e",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "page_start": 4,
+          "page_end": 4,
+          "section": "4.4 Results"
+        },
+        {
+          "evidence_id": "E2",
+          "chunk_id": "d77ec917-17b1-5803-a218-fdf4c1e7de4a",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "page_start": 1,
+          "page_end": 2,
+          "section": "4.4 Results"
+        },
+        {
+          "evidence_id": "E3",
+          "chunk_id": "73f371fb-1d21-52f6-a9de-81fc63a2b79a",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "section": "4.4 Results"
+        },
+        {
+          "evidence_id": "E4",
+          "chunk_id": "0476cd64-3034-584f-b402-68b628dd533d",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "page_start": 4,
+          "page_end": 5,
+          "section": "4.4 Results"
+        },
+        {
+          "evidence_id": "E5",
+          "chunk_id": "1383dbad-0706-576d-9356-9c5f3c0efcd5",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "page_start": 8,
+          "page_end": 8,
+          "section": "6 Related Work"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "chunk_id": "b357603d-0aee-57f6-ad1f-a832edd2b36e",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "chunk_index": 14,
+          "page_start": 4,
+          "page_end": 4,
+          "section": "4.4 Results",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "similarity": 0.7521935105323792,
+          "text": "idence.\nsection, and perform some section name normal-\nization. We \ufb01nd that among the frequently used\nsection names such as \u201cExperiments\u201d and \u201cIntro-\nduction,\u201d there was not a single section name that\ncontained a majority of evidence spans, indicating\nthat the distribution of evidence over section in the\npaper was more or less uniform.\nInter-annotator agreement 44% of the ques-\ntions in QASPER have multiple annotated answers.\nOn average, each question is answered by 1.6 an-\nnotators (up to a maximum of 6 annotators for the\nsame question). Using these multiple annotations,\nwe compute some measures of agreement between\nannotators. First, we found that there is a high\nlevel of agreement (90%) regarding answerabil-\nity of questions. Second, we \ufb01nd that annotators\nagreed on the type of the evidence (text vs. \ufb01g-\nure) in 84.0% of the cases. Papers often provide\nthe same information both in tables and text, and\nagreement over the evidence types could be a conse-\nquence of our clear annotation guidelines regarding\nselecting evidence.\nCorrectness To estimate the correctness of the\nanswer annotations in QASPER , we manually ana-\nlyzed 100 randomly sampled questions with mul-\ntiple answer annotations (averaging 2.73 answers\nper question). We found that 207 (75.8%) of the\nanswers were correct. 98% of the questions had at\nleast one correct answer, and 77% had most of the\nanswers correct.\n4 Modeling Q ASPER\nThis section explains the task, evaluation metrics,"
+        },
+        {
+          "evidence_id": "E2",
+          "chunk_id": "d77ec917-17b1-5803-a218-fdf4c1e7de4a",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "chunk_index": 5,
+          "page_start": 1,
+          "page_end": 2,
+          "section": "4.4 Results",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "similarity": 0.7481805086135864,
+          "text": "he answer, if present, is identi\ufb01ed in the rest\nof the paper, along with evidence required to ar-\nrive at it. This setup results in questions requiring\nmore complex document-level reasoning than prior\ndatasets, because (i) abstracts provide rich prompts\nfor questions that can be asked as follow-up and\n(ii) academic research papers naturally trigger ques-\n1Loosely derived from Question Answering over Scien-\nti\ufb01c Research Papers. The dataset, baseline code, and other\ninformation about the project can be found at https://\nallenai.org/project/qasper.\n4600\ntions by their target readers that require supporting\nor refuting claims. This evidence may be spread\nacross the paper, including tables and \ufb01gures, often\nresulting in complex entailment problems. The ex-\nample in Figure 1 illustrates one such case where\nwe need to retrieve information from paragraphs in\nthree different sections to answer the question.\nQASPER contains 5,049 questions over 1,585\nnatural language processing (NLP) papers, asked\nby regular readers of NLP papers, and answered by\na separate set of NLP practitioners. Each paper has\nan average of 3.2 questions, up to a maximum of\n12 questions for a single paper. In addition to pro-\nviding answers when the questions are answerable,\nthe annotators were asked to select text, tables, or\n\ufb01gures as evidence required for answering the ques-\ntions. 55.5% of the questions require evidence from\nmultiple paragraphs in the paper and 13% require"
+        },
+        {
+          "evidence_id": "E3",
+          "chunk_id": "73f371fb-1d21-52f6-a9de-81fc63a2b79a",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "chunk_index": 9,
+          "page_start": 3,
+          "page_end": 3,
+          "section": "4.4 Results",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "similarity": 0.7437174320220947,
+          "text": "d quality issues with PDF parsing.\n4We chose those either tagged with the cs.CL arXiv cate-\ngory or published with an ACL Anthology identi\ufb01er.\n5http://semanticscholar.org\n6https://www.upwork.com/\n4601\nwrite any number of questions they had about the\npaper. Annotators were instructed to only write\nquestions that are not answerable from the title and\nabstract but expected to be answered somewhere\nin the paper. Annotators also provided basic in-\nformation about their expertise in NLP and how\nfamiliar they already were with the paper for which\nthey asked questions. Most workers (about 70%)\nhad some experience in NLP, with 20% having\nmore than \ufb01ve years of experience. A vast majority\n(94%) of the abstracts were seen by the question-\nwriters for the \ufb01rst time.\nAnswers Annotators were randomly assigned pa-\npers with all the corresponding questions written\nfor that paper. They were shown the paper title, ab-\nstract, question, full text, and all associated \ufb01gures\nand tables to answer the questions. After reading\nthese, annotators were were asked to:\n\u2022 Make a binary decision as to whether the ques-\ntion is answerable given the paper.\n\u2022 If the question is answerable, select the min-\nimal set of evidence snippets that contains\nthe answer to the question. This could be\n(possibly discontiguous) paragraphs from the\ntext and/or \ufb01gures or tables. Annotators were\nasked to prioritize text over \ufb01gures and tables,\nunless the information required was present"
+        },
+        {
+          "evidence_id": "E4",
+          "chunk_id": "0476cd64-3034-584f-b402-68b628dd533d",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "chunk_index": 15,
+          "page_start": 4,
+          "page_end": 5,
+          "section": "4.4 Results",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "similarity": 0.7327414751052856,
+          "text": "5.8%) of the\nanswers were correct. 98% of the questions had at\nleast one correct answer, and 77% had most of the\nanswers correct.\n4 Modeling Q ASPER\nThis section explains the task, evaluation metrics,\nand a model addressing QASPER tasks.\n4.1 Task Setup\nWe formally de\ufb01ne the QASPER tasks as follows:\nGiven a paper, and a question about it, the primary\ntask is to determine if the question is answerable,\nand output a predicted answer, that is one or more\nspans in the full-text of the paper, yes, no or other\nfree-form text. A system built for this will be eval-\n4603\nuated based on the correctness of the predicted\nanswer measured against the reference answers.\nSince QASPER also provides labeled evidence for\nall questions, the system may also use auxiliary\nsupervision provided by the evidence.\nOne such auxiliary task is to predict the evidence\nrequired for the question. The inputs are the same\nas that of the primary task, but the outputs are\nexpected to be one or more paragraphs in the full-\ntext, \ufb01gures, or tables, and they will be evaluated\nagainst labeled evidence spans.\nEvaluation metrics As an automatic proxy for\nthe measure of correctness of all types of answers,\nwe use the span-level F1 measure proposed by Ra-\njpurkar et al. (2016). We convert answers that\nare multiple selected spans into single comma-\nseparated strings. For questions with multiple ref-\nerence answers, we compute the max span- F1 of\nthe predictions over all the references. We evaluate"
+        },
+        {
+          "evidence_id": "E5",
+          "chunk_id": "1383dbad-0706-576d-9356-9c5f3c0efcd5",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "chunk_index": 28,
+          "page_start": 8,
+          "page_end": 8,
+          "section": "6 Related Work",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "similarity": 0.7318052053451538,
+          "text": "nding the\nanswer to the question, or at least does not have\naccess to the answer. Examples of such datasets\ninclude WikiQA (Yang et al., 2015), NewsQA\n(Trischler et al., 2017), MsMarco (Campos et al.,\n2016), QuAC (Choi et al., 2018), Natural Ques-\ntions (Kwiatkowski et al., 2019), TyDiQA (Clark\net al., 2020), and IIRC (Ferguson et al., 2020). Un-\nlike QASPER , Natural Questions and TyDiQA 12\n12TyDiQA uses short snippets to prime annotators to write\nquestions of interest, but the annotation process does not re-\nquestions are not grounded in any contexts, and\nthe associated documents are linked to the ques-\ntions after they are written. In contrast, QASPER \u2019s\nquestions are real follow-up questions about a pa-\nper that a reader of appropriate domain expertise\nwould have after reading the title and the abstract.\nThe priming lets the readers ask detailed questions\nthat are speci\ufb01c to the papers in context, those that\nrequire a deeper understanding of the contexts, like\nthose shown in Figure 1 and Table 1. QuAC used\nsimilar data collection method but with focus on\nentities, which QASPER does not impose.\nDomain-Speci\ufb01c Information-seeking QA\nSome work has been done on information-seeking\nQA on academic research papers. PubmedQA\n(Jin et al., 2019) derives Yes/No/Maybe questions\nfrom PubMed paper titles answered from the\nconclusion sections of the corresponding abstracts.\nBioAsq benchmarks (Balikas et al., 2013; Nentidis\net al., 2018; Krallinger et al., 2020) focus on"
+        }
+      ],
+      "retrieval_latency_ms": 14464.613599935547,
+      "generation_latency_ms": 0.001400010660290718,
+      "end_to_end_latency_ms": 14464.615699951537,
+      "supported": true,
+      "expected_answerability": "answerable",
+      "reference_answer": "Question writers saw titles and abstracts only; separate answer annotators saw full text, figures and tables, decided answerability and selected minimal evidence and answers.",
+      "reference_abstention_reason": null
+    },
+    {
+      "question_id": "Q03",
+      "paper_scope": [
+        "174197a6-3a61-40de-a554-39b96c6b9ca3"
+      ],
+      "answerable": true,
+      "answer": "Answer\u2011F1 is computed as a span\u2011level F1 score: the system\u2019s predicted answer spans (multiple spans are concatenated into a single comma\u2011separated string) are compared to each reference answer span using the standard span\u2011level F1, and the maximum F1 over all reference answers is taken as the score. Evidence\u2011F1 is computed analogously for the auxiliary evidence task: the set of predicted evidence items (paragraphs, figures, or tables) is compared to the reference evidence set with an F1 measure, again taking the maximum score when multiple reference evidence sets exist.",
+      "abstention_reason": null,
+      "citations": [
+        {
+          "evidence_id": "E1",
+          "chunk_id": "0476cd64-3034-584f-b402-68b628dd533d",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "page_start": 4,
+          "page_end": 5,
+          "section": "4.4 Results"
+        },
+        {
+          "evidence_id": "E2",
+          "chunk_id": "9da739f4-df64-5b96-a32a-b3322a0cf51f",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "page_start": 5,
+          "page_end": 5,
+          "section": "4.4 Results"
+        },
+        {
+          "evidence_id": "E3",
+          "chunk_id": "d4131c70-468a-56d6-a6b7-5cc55a8d53fe",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "page_start": 7,
+          "page_end": 7,
+          "section": "5.2 Results"
+        },
+        {
+          "evidence_id": "E4",
+          "chunk_id": "b357603d-0aee-57f6-ad1f-a832edd2b36e",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "page_start": 4,
+          "page_end": 4,
+          "section": "4.4 Results"
+        },
+        {
+          "evidence_id": "E5",
+          "chunk_id": "6ec6fcdd-06f4-5bf8-96e4-3feb2fab1792",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "page_start": 3,
+          "page_end": 3,
+          "section": "4.4 Results"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "chunk_id": "0476cd64-3034-584f-b402-68b628dd533d",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "chunk_index": 15,
+          "page_start": 4,
+          "page_end": 5,
+          "section": "4.4 Results",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "similarity": 0.7768062949180603,
+          "text": "5.8%) of the\nanswers were correct. 98% of the questions had at\nleast one correct answer, and 77% had most of the\nanswers correct.\n4 Modeling Q ASPER\nThis section explains the task, evaluation metrics,\nand a model addressing QASPER tasks.\n4.1 Task Setup\nWe formally de\ufb01ne the QASPER tasks as follows:\nGiven a paper, and a question about it, the primary\ntask is to determine if the question is answerable,\nand output a predicted answer, that is one or more\nspans in the full-text of the paper, yes, no or other\nfree-form text. A system built for this will be eval-\n4603\nuated based on the correctness of the predicted\nanswer measured against the reference answers.\nSince QASPER also provides labeled evidence for\nall questions, the system may also use auxiliary\nsupervision provided by the evidence.\nOne such auxiliary task is to predict the evidence\nrequired for the question. The inputs are the same\nas that of the primary task, but the outputs are\nexpected to be one or more paragraphs in the full-\ntext, \ufb01gures, or tables, and they will be evaluated\nagainst labeled evidence spans.\nEvaluation metrics As an automatic proxy for\nthe measure of correctness of all types of answers,\nwe use the span-level F1 measure proposed by Ra-\njpurkar et al. (2016). We convert answers that\nare multiple selected spans into single comma-\nseparated strings. For questions with multiple ref-\nerence answers, we compute the max span- F1 of\nthe predictions over all the references. We evaluate"
+        },
+        {
+          "evidence_id": "E2",
+          "chunk_id": "9da739f4-df64-5b96-a32a-b3322a0cf51f",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "chunk_index": 16,
+          "page_start": 5,
+          "page_end": 5,
+          "section": "4.4 Results",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "similarity": 0.7634648680686951,
+          "text": "t\nare multiple selected spans into single comma-\nseparated strings. For questions with multiple ref-\nerence answers, we compute the max span- F1 of\nthe predictions over all the references. We evaluate\nthe performance of a system over the auxiliary task\nby computing a F1 score over the set of paragraphs,\n\ufb01gures, and tables chosen by the system against the\nreference evidence, considering a max when there\nare multiple references. We refer to these metrics\nas Answer-F1 and Evidence-F1, respectively.\nData splits We split the dataset into train, vali-\ndation, and test sets, so that each paper appears in\nonly one of them. Our analysis of correctness of\nannotations presented in Section 3 indicates a high\nlikelihood (98%) of evaluating against a correct\nreference when evaluation is aggregated over mul-\ntiple references. Hence we ensure that most of the\nquestions in validation and test sets have multiple\nreferences (98% in test, and 74% in validation).\nThis resulted in 2,593, 1,005, and 1,451 questions\nin the three sets, respectively.\nEstimating human performance To estimate\nan upper bound on model performance given our\ndata splits and metrics, we assess the performance\nof the workers when evaluated against each other\nusing the same metrics on a sample of the test set.\nSince model performance is evaluated by aggregat-\ning over multiple references, we consider a subset\nof the test set containing questions with at least\nthree references (40% of the test set), evaluate each"
+        },
+        {
+          "evidence_id": "E3",
+          "chunk_id": "d4131c70-468a-56d6-a6b7-5cc55a8d53fe",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "chunk_index": 24,
+          "page_start": 7,
+          "page_end": 7,
+          "section": "5.2 Results",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "similarity": 0.7334943413734436,
+          "text": ".64 68.90 38.89 44.97 28.01 33.63\nHuman (lower bound) - 58.92 - 39.71 - 78.98 - 69.44 - 60.92\nTable 2: LED-base and lower-bound human performance on answering questions in QASPER , measured in Answer-\nF!. The top three rows are heuristic baselines that try to predict answers without encoding entire papers. w/ scaff.\nrefers to the inclusion of the evidence selection scaffold during training.\nevidence prediction as a multi-task scaffolding ob-\njective helps, improving the results by \u2206 = +0.8\npoints.\nEvidence selection Table 3 illustrates the evi-\ndence selection performance of the LED-large and\nLED-base models compared with simpler baselines.\nWe observe that LED variants outperform the sim-\nple TF-IDF baseline but there still remains a large\ngap to human performance.\nVarying amounts of training Figure 2 shows\nthe learning curve that measures the validation\nAnswer-F1 and Evidence-F1 of the LED-base vari-\nants based on training data size. The learning\ncurve suggests that performance has not reached a\nplateau, and future data collection could be useful.\nAnswer prediction from gold evidence To bet-\nter isolate the question answering (as opposed to\nevidence selection) task performance, we perform\noracle experiments where models are given the gold\nevidence. For these experiments, we are able to\nuse larger (T5-large; Raffel et al., 2020) or better\ntask-adapted pretrained models (Uni\ufb01edQA-large;\nKhashabi et al., 2020), which perform signi\ufb01cantly"
+        },
+        {
+          "evidence_id": "E4",
+          "chunk_id": "b357603d-0aee-57f6-ad1f-a832edd2b36e",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "chunk_index": 14,
+          "page_start": 4,
+          "page_end": 4,
+          "section": "4.4 Results",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "similarity": 0.7330564260482788,
+          "text": "idence.\nsection, and perform some section name normal-\nization. We \ufb01nd that among the frequently used\nsection names such as \u201cExperiments\u201d and \u201cIntro-\nduction,\u201d there was not a single section name that\ncontained a majority of evidence spans, indicating\nthat the distribution of evidence over section in the\npaper was more or less uniform.\nInter-annotator agreement 44% of the ques-\ntions in QASPER have multiple annotated answers.\nOn average, each question is answered by 1.6 an-\nnotators (up to a maximum of 6 annotators for the\nsame question). Using these multiple annotations,\nwe compute some measures of agreement between\nannotators. First, we found that there is a high\nlevel of agreement (90%) regarding answerabil-\nity of questions. Second, we \ufb01nd that annotators\nagreed on the type of the evidence (text vs. \ufb01g-\nure) in 84.0% of the cases. Papers often provide\nthe same information both in tables and text, and\nagreement over the evidence types could be a conse-\nquence of our clear annotation guidelines regarding\nselecting evidence.\nCorrectness To estimate the correctness of the\nanswer annotations in QASPER , we manually ana-\nlyzed 100 randomly sampled questions with mul-\ntiple answer annotations (averaging 2.73 answers\nper question). We found that 207 (75.8%) of the\nanswers were correct. 98% of the questions had at\nleast one correct answer, and 77% had most of the\nanswers correct.\n4 Modeling Q ASPER\nThis section explains the task, evaluation metrics,"
+        },
+        {
+          "evidence_id": "E5",
+          "chunk_id": "6ec6fcdd-06f4-5bf8-96e4-3feb2fab1792",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "chunk_index": 11,
+          "page_start": 3,
+          "page_end": 3,
+          "section": "4.4 Results",
+          "title": "qasper",
+          "filename": "evaluation/corpus/qasper.pdf",
+          "similarity": 0.7311477065086365,
+          "text": "ground\nknowledge, we provided additional training before\nletting them work on the task.\n3 Q ASPER Analysis\nTable 1 provides representative examples from\nQASPER categorized by question, answer, and ev-\nidence types, which we describe here in greater\ndetail.\nQuestion types We \ufb01rst analyze whether our an-\nnotation setup results in questions that are anchored\nin the context of the papers. To answer this ques-\ntion, we manually7 categorized a set of 200 ques-\ntions as being applicable to most papers in the\ndomain (general) vs. being applicable only to the\npaper that the question is written about (speci\ufb01c).\nTable 1 shows that most of the questions (67%)\nare speci\ufb01c to the papers they are written about.\nThis result indicates the advantage of viewing the\nQASPER task as a question answering problem, in-\nstead of an information extraction problem since a\n\ufb01xed schema would not be able to handle the long\ntail of paper-speci\ufb01c information needs.\nAnswer types As shown in Table 1, most of the\nanswers in the dataset are extractive. The average\nlength of the extractive answers is 14.4 words (in-\ncluding all spans), and that of abstractive spans is\n15.6 words.\nEvidence types Evidence can include one or\nmore paragraphs from the paper, a \ufb01gure, or a ta-\nble, or a combination of these. Table 1 shows the\ndistribution of these types. Among the answerable\nquestions with text-only evidence, 55.5% of the\nanswers have multi-paragraph evidence (Figure 1\nis one example). Unanswerable questions do not"
+        }
+      ],
+      "retrieval_latency_ms": 19652.27630001027,
+      "generation_latency_ms": 0.001600012183189392,
+      "end_to_end_latency_ms": 19652.27820002474,
+      "supported": true,
+      "expected_answerability": "answerable",
+      "reference_answer": "Span-level F1 for answers; set F1 over paragraphs, figures and tables for evidence; maximum across references when multiple exist.",
+      "reference_abstention_reason": null
+    },
+    {
+      "question_id": "Q04",
+      "paper_scope": [
+        "a85c69e3-9358-469c-9244-d878e4108260"
+      ],
+      "answerable": true,
+      "answer": "PaperQA first uses a **search tool** that queries scientific literature databases (e.g., arXiv, PubMed) with keywords (and optional year ranges) to retrieve relevant papers. The retrieved papers are split into overlapping 4,000\u2011character chunks, embedded with the text\u2011embedding\u2011ada\u2011002 model, and stored in a vector database. \n\nTo **diversify** the evidence, the agent can repeat the search step with different keywords or re\u2011phrase the question, allowing it to pull information from multiple papers and sources. It continues gathering evidence until it has at least five pieces from different sources before moving to answer generation. \n\nFor **ranking** the evidence, PaperQA combines traditional vector\u2011embedding similarity with **LLM\u2011generated numerical relevance scores** for each text chunk relative to the query. These scores provide an additional layer of retrieval relevance, and the map\u2011reduce summarization step further aggregates and prioritizes the most pertinent evidence before the final answer is produced.",
+      "abstention_reason": null,
+      "citations": [
+        {
+          "evidence_id": "E1",
+          "chunk_id": "b22daa1f-1623-5e1b-b7db-0d720c3355f6",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "page_start": 4,
+          "page_end": 4,
+          "section": "3.1 P APER QA"
+        },
+        {
+          "evidence_id": "E2",
+          "chunk_id": "fac58b28-8e27-5d03-bb8e-7c5b8911b16e",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "page_start": 19,
+          "page_end": 19,
+          "section": "F Q UALITY OF DISCOVERED EVIDENCE"
+        },
+        {
+          "evidence_id": "E3",
+          "chunk_id": "d1d31d5d-3a33-52ed-8ade-22321ad9b6fc",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "page_start": 4,
+          "page_end": 4,
+          "section": "3.2 T OOLS"
+        },
+        {
+          "evidence_id": "E4",
+          "chunk_id": "a57a8e63-79a0-5ca9-a5bd-190c171439d5",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "page_start": 9,
+          "page_end": 9,
+          "section": "6 L IMITATIONS"
+        },
+        {
+          "evidence_id": "E5",
+          "chunk_id": "125fc9c9-dd8e-5d6f-9123-5bd50ff7b195",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "page_start": 6,
+          "page_end": 6,
+          "section": "5 E XPERIMENTS"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "chunk_id": "b22daa1f-1623-5e1b-b7db-0d720c3355f6",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "chunk_index": 9,
+          "page_start": 4,
+          "page_end": 4,
+          "section": "3.1 P APER QA",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "similarity": 0.8131333589553833,
+          "text": "The PaperQA system is an agent shown in Figure 1. The fundamental operations of PaperQA\nare to find relevant papers from online databases, such as Arxiv 1 and Pubmed 2; gather text from\nthese papers; and synthesize information into a final answer. PaperQA\u2019s tools are composed of both\nexternal APIs and LLMs, described in detail below. Compared to a standard RAG, we make four key\ninnovations. First, we decompose parts of a RAG and provide them as tools to an agent. This allows\nfor some operations, such as search, to be performed multiple times, with different keywords, if the\nevidence collected is insufficient. Second, we use amap summarization step to gather evidence from\nmultiple sources followed by a reduce step to answer. The map-reduce step increases the amount of\nsources that can be considered, and provides a scratchpad [40], where the LLM can give intermediate\nevidence before formulating the final answer. Third, we utilise the LLM\u2019s ability to reason over text\nand provide numerical relevance scores for each chunk of text to the query question. In addition\nto the commonly used vector-embedding distances, we use these LLM-generated relevancy scores,\nadding another layer of retrieval. Finally, we make use of a priori and a posteriori prompting,\ntapping into the latent knowledge in LLMs."
+        },
+        {
+          "evidence_id": "E2",
+          "chunk_id": "fac58b28-8e27-5d03-bb8e-7c5b8911b16e",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "chunk_index": 59,
+          "page_start": 19,
+          "page_end": 19,
+          "section": "F Q UALITY OF DISCOVERED EVIDENCE",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "similarity": 0.7817202806472778,
+          "text": "To evaluate the quality of the discovered evidence, we compare the PaperQA discovered evidence\nto the ground-truth evidence provided in PubMedQA, which is sufficient to answer the questions\ncorrectly by design. In Table 8 we show that the PaperQA discovered evidence is competitive to the\nground-truth context. Furthermore, PaperQA finds complementary information to the one provided\nin the ground-truth context, further improving results when both are provided.\nContext PubMedQAGround Truth PaperQA\n\u2717 \u2717 57.9\n\u2713 \u2717 85.2\n\u2717 \u2713 86.3\n\u2713 \u2713 90.1\nTable 8: The quality of PaperQA-discovered context. We compare providing the ground truth\ncontext in PubMedQA to the answer generated by PaperQA."
+        },
+        {
+          "evidence_id": "E3",
+          "chunk_id": "d1d31d5d-3a33-52ed-8ade-22321ad9b6fc",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "chunk_index": 10,
+          "page_start": 4,
+          "page_end": 4,
+          "section": "3.2 T OOLS",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "similarity": 0.7690538763999939,
+          "text": "PaperQA has three tools: search that finds relevant papers, gather evidence that collects most\nrelevant chunks of papers relative to the query into a context library, and answer question which\nproposes an answer based on the accumulated contexts. These tools make use of three independent\nLLM instances, a summary LLM , an ask LLM , and an answer LLM , which ultimately take a string\nas input and output a status string while accumulating evidence to answer the question. The system\nprompts and the tools\u2019 descriptions appear in Appendices A.2 and A.3 respectively. The agent\nLLM is initialised with the following prompt:\nAnswer question: question. Search for papers, gather evidence, and answer. If you do not\nhave enough evidence, you can search for more papers (preferred) or gather more evidence\nwith a different phrase. You may rephrase or break-up the question in those steps. Once\nyou have five or more pieces of evidence from multiple sources, or you have tried many\ntimes, call answer_question tool. You may reject the answer and try again if it is\nincomplete.\nsearch The agent gives this tool keywords and (optionally) a year range. This queries a sci-\nentific literature search engine. Retrieved papers are added to a local bibliography for use by\ngather evidence. They are added by creating overlapping 4,000 character chunks which are\nembedded with the text-embedding-ada-002 model [69] and inserted into a vector database"
+        },
+        {
+          "evidence_id": "E4",
+          "chunk_id": "a57a8e63-79a0-5ca9-a5bd-190c171439d5",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "chunk_index": 28,
+          "page_start": 9,
+          "page_end": 9,
+          "section": "6 L IMITATIONS",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "similarity": 0.7680416703224182,
+          "text": "PaperQA leverages fact, processes and concepts from underlying research papers; transforming that\ninformation into human and machine interpretable context. We have an underlying assumption from\nthis that the information in the underlying papers is correct, which may not hold. Although we give\nsome \u201csignals\u201d to the model like the journal name and citation count, these are not faithful indicators\nof quality.\nOur models and benchmarks are affected by the changing nature of science and the availability of\nscientific literature: some of the questions in LitQA may have new correct answers or become invalid\nover time. Users of this benchmark should therefore limit papers used to answer the questions to be\ncutoff at September 15, 2023.\nWhile recent work has been conducted on prompt optimization [75, 76], the complex setting of\nmultiple agents with individual prompts is unsolved. Specifically, the task becomes a non-trivial,\nbi-level optimization problem. Consequently, discerning the impact of manual prompt adjustments\nbecomes difficult. Thus, it is unlikely our prompts are optimal and it is difficult to assess which\npieces of the prompts are necessary.\n9"
+        },
+        {
+          "evidence_id": "E5",
+          "chunk_id": "125fc9c9-dd8e-5d6f-9123-5bd50ff7b195",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "chunk_index": 17,
+          "page_start": 6,
+          "page_end": 6,
+          "section": "5 E XPERIMENTS",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "similarity": 0.7665891647338867,
+          "text": "In this section we measure the performance of PaperQA on LitQA and other datasets, and compare\nto existing commercial products. We ablate all components of PaperQA on the LitQA dataset,\nshowing their importance. Finally, we investigate the ability to retrieve relevant papers and the rate\nof hallucinations."
+        }
+      ],
+      "retrieval_latency_ms": 13556.83949997183,
+      "generation_latency_ms": 0.00100000761449337,
+      "end_to_end_latency_ms": 13556.84089998249,
+      "supported": true,
+      "expected_answerability": "answerable",
+      "reference_answer": "Embed questions and chunks, vector search with MMR, summarize chunks with an LLM and score relevance from 1 to 10, then select top-k by score.",
+      "reference_abstention_reason": null
+    },
+    {
+      "question_id": "Q05",
+      "paper_scope": [
+        "a85c69e3-9358-469c-9244-d878e4108260"
+      ],
+      "answerable": true,
+      "answer": "On LitQA, PaperQA achieved an accuracy of 69.5% and a precision of 87.9%, while human participants achieved an accuracy of 66.8% and a precision of 87.9% [E1][E4].",
+      "abstention_reason": null,
+      "citations": [
+        {
+          "evidence_id": "E1",
+          "chunk_id": "26cd15e5-5762-57ce-aeb1-be9431cc9ab6",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "page_start": 6,
+          "page_end": 7,
+          "section": "5.2 R ESULTS"
+        },
+        {
+          "evidence_id": "E2",
+          "chunk_id": "a57a8e63-79a0-5ca9-a5bd-190c171439d5",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "page_start": 9,
+          "page_end": 9,
+          "section": "6 L IMITATIONS"
+        },
+        {
+          "evidence_id": "E3",
+          "chunk_id": "125fc9c9-dd8e-5d6f-9123-5bd50ff7b195",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "page_start": 6,
+          "page_end": 6,
+          "section": "5 E XPERIMENTS"
+        },
+        {
+          "evidence_id": "E4",
+          "chunk_id": "72696375-b5b0-58a0-b257-36cbce873cc4",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "page_start": 7,
+          "page_end": 7,
+          "section": "5.2 R ESULTS"
+        },
+        {
+          "evidence_id": "E5",
+          "chunk_id": "87513912-3ee0-5085-aad1-53837834b94f",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "page_start": 7,
+          "page_end": 7,
+          "section": "5.2 R ESULTS"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "chunk_id": "26cd15e5-5762-57ce-aeb1-be9431cc9ab6",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "chunk_index": 19,
+          "page_start": 6,
+          "page_end": 7,
+          "section": "5.2 R ESULTS",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "similarity": 0.8180728554725647,
+          "text": "Here we thoroughly evaluate PaperQA. We compare it against commercially available tools and hu-\nman performance on LitQA. Next, we ablate the components of PaperQA and look into hallucinated\ncitations. Finally, we evaluate PaperQA on several standard QA benchmarks.\nScientific Question Answering First, we compare PaperQA on LitQA with two pre-trained\nLLMs, AutoGPT and several commercially available tools for scientific research \u2013 Elicit, Scite\n6\nTable 2: Evaluation on LitQA. We compare PaperQA with other LLMs, the AutoGPT agent, and\ncommercial products that use RAG. AutoGPT was run with GPT-4, where other implementation\ndetails are given in the Appendix B. Elicit.AI was run on default settings, Perplexity was run in\nacademic mode, Perplexity Co-pilot was run on default settings (perplexity model, \u201call sources\u201d),\nand \u201cAssistant by Scite \u201d was run on default settings. Each question was run on a new context\n(thread) and all commercial products were evaluated on September 27, 2023. We report averages\nover a different number of runs for each.\nModel Samples\nResponse Score\nCorrect Incorrect Unsure Accuracy ( Correct\nAll ) Precision ( Correct\nSure )\nRandom 100 10.2 29.5 10.3 20.4% 25.7%\nHuman 5 33.4 4.6 12.0 66.8% 87.9%\nClaude-2 3 20.3 26.3 3.3 40.6% 43.6%\nGPT-4 3 16.7 16.3 17.0 33.4% 50.6%\nAutoGPT 3 20.7 7.3 22.0 41.4% 73.9%\nElicit 1 12.0 16.0 22.0 24.0% 42.9%\nScite 1 12.0 21.0 17.0 24.0% 36.4%\nPerplexity 1 9.0 10.0 31.0 18.0% 47.4%\nPerplexity (Co-pilot) 1 29.0 10.0 12.0 58.0% 74.4%"
+        },
+        {
+          "evidence_id": "E2",
+          "chunk_id": "a57a8e63-79a0-5ca9-a5bd-190c171439d5",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "chunk_index": 28,
+          "page_start": 9,
+          "page_end": 9,
+          "section": "6 L IMITATIONS",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "similarity": 0.7671074867248535,
+          "text": "PaperQA leverages fact, processes and concepts from underlying research papers; transforming that\ninformation into human and machine interpretable context. We have an underlying assumption from\nthis that the information in the underlying papers is correct, which may not hold. Although we give\nsome \u201csignals\u201d to the model like the journal name and citation count, these are not faithful indicators\nof quality.\nOur models and benchmarks are affected by the changing nature of science and the availability of\nscientific literature: some of the questions in LitQA may have new correct answers or become invalid\nover time. Users of this benchmark should therefore limit papers used to answer the questions to be\ncutoff at September 15, 2023.\nWhile recent work has been conducted on prompt optimization [75, 76], the complex setting of\nmultiple agents with individual prompts is unsolved. Specifically, the task becomes a non-trivial,\nbi-level optimization problem. Consequently, discerning the impact of manual prompt adjustments\nbecomes difficult. Thus, it is unlikely our prompts are optimal and it is difficult to assess which\npieces of the prompts are necessary.\n9"
+        },
+        {
+          "evidence_id": "E3",
+          "chunk_id": "125fc9c9-dd8e-5d6f-9123-5bd50ff7b195",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "chunk_index": 17,
+          "page_start": 6,
+          "page_end": 6,
+          "section": "5 E XPERIMENTS",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "similarity": 0.7667765617370605,
+          "text": "In this section we measure the performance of PaperQA on LitQA and other datasets, and compare\nto existing commercial products. We ablate all components of PaperQA on the LitQA dataset,\nshowing their importance. Finally, we investigate the ability to retrieve relevant papers and the rate\nof hallucinations."
+        },
+        {
+          "evidence_id": "E4",
+          "chunk_id": "72696375-b5b0-58a0-b257-36cbce873cc4",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "chunk_index": 20,
+          "page_start": 7,
+          "page_end": 7,
+          "section": "5.2 R ESULTS",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "similarity": 0.759615421295166,
+          "text": ".6%\nAutoGPT 3 20.7 7.3 22.0 41.4% 73.9%\nElicit 1 12.0 16.0 22.0 24.0% 42.9%\nScite 1 12.0 21.0 17.0 24.0% 36.4%\nPerplexity 1 9.0 10.0 31.0 18.0% 47.4%\nPerplexity (Co-pilot) 1 29.0 10.0 12.0 58.0% 74.4%\nPaperQA 4 34.8 4.8 10.5 69.5% 87.9%\nand Perplexity \u2013 in Table 2. All commercial tools are specifically tailored to answering questions\nby retrieving scientific literature. We give them the same prompt as to PaperQA. From Table 2 we\nsee that PaperQA outperforms all competing models and products, and is on par with that of human\nexperts with access to the internet. Furthermore, we see the lowest rate of incorrectly answered ques-\ntions out of all tools, which rivals that of humans. This emphasizes that PaperQA is better calibrated\nto express uncertainty when it actually is uncertain. Surprisingly, GPT-4 and Claude-2 perform bet-\nter than random although the questions are from papers after their training cut-off date, suggesting\nthey have latent knowledge, leading to useful bias towards answers that are more plausible.\nPaperQA averaged 4,500 tokens (prompt + completion) for the more expensive LLMs (agent LLM ,\nanswer LLM , ask LLM ) and 24,000 tokens for the cheaper, high-throughput LLM (summary LLM ).\nBased on commercial pricing as of September 2023, that gives a cost per question of $0.18 using\nthe stated GPT-4 and GPT-3.5-turbo models. It took PaperQA on average about 2.4 hours to answer"
+        },
+        {
+          "evidence_id": "E5",
+          "chunk_id": "87513912-3ee0-5085-aad1-53837834b94f",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "chunk_index": 21,
+          "page_start": 7,
+          "page_end": 7,
+          "section": "5.2 R ESULTS",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "similarity": 0.7572841644287109,
+          "text": "y LLM ).\nBased on commercial pricing as of September 2023, that gives a cost per question of $0.18 using\nthe stated GPT-4 and GPT-3.5-turbo models. It took PaperQA on average about 2.4 hours to answer\nall questions, which is also on par with humans who were given 2.5 hours. A single instance of\nPaperQA would thus cost $3.75 per hour, which is a fraction of an average hourly wage of a desk\nresearcher. We exclude other negligible operating costs, such as search engine APIs, or electricity.\nHow does PaperQA compare to expert humans? PaperQA shows similar results to those of\nthe expert humans who answered the questions. To quantify this, we calculate the categorical cor-\nrelation (Cramer\u2019sV ) of the responses for each human-human and human-PaperQA pair. Average\nhuman-humanV is 0.66\u00b10.03, whereas average human-PaperQAV is 0.67\u00b10.02 (mean\u00b1 stderr),\nindicating that PaperQA is, on average, as correlated with human respondents as the human respon-\ndents are with each other, implying no discernable difference in responses. To compare, the average\nV between humans and Perplexity was 0.630\u00b1 0.05.\nAblating PaperQA We report performance on LitQA when toggling different parts and LLMs of\nPaperQA in Table 3. Using GPT-4 as the answer LLM slightly outperforms Claude-2. When we\nlook at the different components of PaperQA, we observe a major drop in performance when not\nincluding multiple-choice options as answers ( no MC options) and using Semantic Scholar instead"
+        }
+      ],
+      "retrieval_latency_ms": 17399.938700022176,
+      "generation_latency_ms": 0.001300009898841381,
+      "end_to_end_latency_ms": 17399.94040003512,
+      "supported": true,
+      "expected_answerability": "answerable",
+      "reference_answer": "PaperQA: 69.5% accuracy, 87.9% precision; humans: 66.8% accuracy, 87.9% precision.",
+      "reference_abstention_reason": null
+    },
+    {
+      "question_id": "Q06",
+      "paper_scope": [
+        "a85c69e3-9358-469c-9244-d878e4108260"
+      ],
+      "answerable": true,
+      "answer": "PaperQA reports three citation\u2011hallucination categories: full hallucination, citation inaccuracy, and context irrelevance (where the cited paper exists but is irrelevant to the answer). In its evaluation of 237 citations, PaperQA achieved 100\u202f% valid citations and 0\u202f% hallucinated citations\u2014i.e., 0\u202f% full hallucinations, 0\u202f% citation inaccuracies, and 0\u202f% context\u2011irrelevant citations. Context irrelevance was checked by having GPT\u20114 assess all 237 citations for relevance, with an additional manual review of 25 citations by experts; none were found to be irrelevant.",
+      "abstention_reason": null,
+      "citations": [
+        {
+          "evidence_id": "E1",
+          "chunk_id": "eac71a2f-6ca1-5ee7-96fb-67764a73ccfd",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "page_start": 8,
+          "page_end": 8,
+          "section": "5.2 R ESULTS"
+        },
+        {
+          "evidence_id": "E2",
+          "chunk_id": "c2f4941f-e6b7-5c0e-931c-da5977494bf6",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "page_start": 8,
+          "page_end": 9,
+          "section": "5.2 R ESULTS"
+        },
+        {
+          "evidence_id": "E3",
+          "chunk_id": "125fc9c9-dd8e-5d6f-9123-5bd50ff7b195",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "page_start": 6,
+          "page_end": 6,
+          "section": "5 E XPERIMENTS"
+        },
+        {
+          "evidence_id": "E4",
+          "chunk_id": "26cd15e5-5762-57ce-aeb1-be9431cc9ab6",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "page_start": 6,
+          "page_end": 7,
+          "section": "5.2 R ESULTS"
+        },
+        {
+          "evidence_id": "E5",
+          "chunk_id": "fac58b28-8e27-5d03-bb8e-7c5b8911b16e",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "page_start": 19,
+          "page_end": 19,
+          "section": "F Q UALITY OF DISCOVERED EVIDENCE"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "chunk_id": "eac71a2f-6ca1-5ee7-96fb-67764a73ccfd",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "chunk_index": 24,
+          "page_start": 8,
+          "page_end": 8,
+          "section": "5.2 R ESULTS",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "similarity": 0.8235929608345032,
+          "text": "ded by the model. \u2217For context irrelevance only, all 237\ncitations were evaluated via GPT-4, with 25 additionally checked by experts and 0 were found to be\nirrelevant.\nLLM Valid (%) Hallucinated (%) N\nFull Hallucination Citation Inaccuracy Context Irrelevance\nGPT-3.5 52.50% 33.75% 12.50% 1.25% 80\nGPT-4 60.78% 29.41% 3.92% 5.88% 51\nClaude-2 39.71% 42.65% 4.41% 13.24% 68\nPaperQA 100% 0% 0% 0% \u2217 237\nLastly, due to the retrieval-first nature of LitQA, where only a single chunk from the original paper\nincludes the answer, both single citation and no summary LLM settings perform comparably to\nstandard PaperQA.\nDoes PaperQA Hallucinate Citations? We assessed citation hallucinations from GPT-3.5, GPT-\n4, and Claude-2 using 52 questions from an earlier version of LitQA 3, where we ask the LLM to\nanswer the question in long-form and provide citations. The citations were assessed manually to\nverify existence of the paper, the accuracy of the citation details, and the relevance of the cited paper\nto the provided answer. Scores were based on the total number of citations N, rather than number\nof answers. We show hallucination results in Table 4. Hallucinated citations are categorized as full\nhallucination, citation inaccuracy, or context irrelevance (the paper cited exists, but is irrelevant to\nthe question). We tested numerous times, but no hallucinated citations were produced through Pa-\nperQA. Anecdotally, we have observed PaperQA citing a secondary source mentioned in a primary"
+        },
+        {
+          "evidence_id": "E2",
+          "chunk_id": "c2f4941f-e6b7-5c0e-931c-da5977494bf6",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "chunk_index": 25,
+          "page_start": 8,
+          "page_end": 9,
+          "section": "5.2 R ESULTS",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "similarity": 0.7797131538391113,
+          "text": "levant to\nthe question). We tested numerous times, but no hallucinated citations were produced through Pa-\nperQA. Anecdotally, we have observed PaperQA citing a secondary source mentioned in a primary\nsource which could lead to a hallucination since it has no access to the secondary source.\nEvaluation on QA Benchmarks We evaluate PaperQA on standard QA multiple-choice datasets\ncommonly used to assess LLMs. These benchmarks test for commonly known facts, which are most\ncommonly not found in academic papers, but in textbooks. Here we measure how well PaperQA,\n3The final revised dataset had fewer questions because some had multiple potential answers, so there is\nsmall discrepancy on the questions used here.\n8\nTable 5: Evaluation of PaperQA on Standard QA Benchmarks.We evaluate PaperQA on several\nmultiple-choice QA datasets. PubMedQA blind is a version of the PubMedQA, where we obscure\nthe context. GPT-4 + PaperQA is GPT-4 prompted to either answer or use PaperQA as an oracle\nto help answer the question.{PaperQA/AutoGPT} + Post reasoning involves feeding the output of\nPaperQA or AutoGPT to GPT-4, which is prompted to answer the question and use the output from\nthe other systems if deemed useful. These two are similar to the a priori and a posteriori reasoning\nin Ren et al. [59] respectively.\nMethod MedQA-USMLE BioASQ PubMedQA blind\nGPT-4 67.0 84.0 57.9\nGPT-4 + PaperQA 63.0 87.0 86.3\nAutoGPT 54.0 73.0 56.8\nAutoGPT + Post reasoning 56.0 75.0 61.3\nPaperQA 68.0 89.0 86.3"
+        },
+        {
+          "evidence_id": "E3",
+          "chunk_id": "125fc9c9-dd8e-5d6f-9123-5bd50ff7b195",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "chunk_index": 17,
+          "page_start": 6,
+          "page_end": 6,
+          "section": "5 E XPERIMENTS",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "similarity": 0.7735031843185425,
+          "text": "In this section we measure the performance of PaperQA on LitQA and other datasets, and compare\nto existing commercial products. We ablate all components of PaperQA on the LitQA dataset,\nshowing their importance. Finally, we investigate the ability to retrieve relevant papers and the rate\nof hallucinations."
+        },
+        {
+          "evidence_id": "E4",
+          "chunk_id": "26cd15e5-5762-57ce-aeb1-be9431cc9ab6",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "chunk_index": 19,
+          "page_start": 6,
+          "page_end": 7,
+          "section": "5.2 R ESULTS",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "similarity": 0.7597851157188416,
+          "text": "Here we thoroughly evaluate PaperQA. We compare it against commercially available tools and hu-\nman performance on LitQA. Next, we ablate the components of PaperQA and look into hallucinated\ncitations. Finally, we evaluate PaperQA on several standard QA benchmarks.\nScientific Question Answering First, we compare PaperQA on LitQA with two pre-trained\nLLMs, AutoGPT and several commercially available tools for scientific research \u2013 Elicit, Scite\n6\nTable 2: Evaluation on LitQA. We compare PaperQA with other LLMs, the AutoGPT agent, and\ncommercial products that use RAG. AutoGPT was run with GPT-4, where other implementation\ndetails are given in the Appendix B. Elicit.AI was run on default settings, Perplexity was run in\nacademic mode, Perplexity Co-pilot was run on default settings (perplexity model, \u201call sources\u201d),\nand \u201cAssistant by Scite \u201d was run on default settings. Each question was run on a new context\n(thread) and all commercial products were evaluated on September 27, 2023. We report averages\nover a different number of runs for each.\nModel Samples\nResponse Score\nCorrect Incorrect Unsure Accuracy ( Correct\nAll ) Precision ( Correct\nSure )\nRandom 100 10.2 29.5 10.3 20.4% 25.7%\nHuman 5 33.4 4.6 12.0 66.8% 87.9%\nClaude-2 3 20.3 26.3 3.3 40.6% 43.6%\nGPT-4 3 16.7 16.3 17.0 33.4% 50.6%\nAutoGPT 3 20.7 7.3 22.0 41.4% 73.9%\nElicit 1 12.0 16.0 22.0 24.0% 42.9%\nScite 1 12.0 21.0 17.0 24.0% 36.4%\nPerplexity 1 9.0 10.0 31.0 18.0% 47.4%\nPerplexity (Co-pilot) 1 29.0 10.0 12.0 58.0% 74.4%"
+        },
+        {
+          "evidence_id": "E5",
+          "chunk_id": "fac58b28-8e27-5d03-bb8e-7c5b8911b16e",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "chunk_index": 59,
+          "page_start": 19,
+          "page_end": 19,
+          "section": "F Q UALITY OF DISCOVERED EVIDENCE",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "similarity": 0.7579694390296936,
+          "text": "To evaluate the quality of the discovered evidence, we compare the PaperQA discovered evidence\nto the ground-truth evidence provided in PubMedQA, which is sufficient to answer the questions\ncorrectly by design. In Table 8 we show that the PaperQA discovered evidence is competitive to the\nground-truth context. Furthermore, PaperQA finds complementary information to the one provided\nin the ground-truth context, further improving results when both are provided.\nContext PubMedQAGround Truth PaperQA\n\u2717 \u2717 57.9\n\u2713 \u2717 85.2\n\u2717 \u2713 86.3\n\u2713 \u2713 90.1\nTable 8: The quality of PaperQA-discovered context. We compare providing the ground truth\ncontext in PubMedQA to the answer generated by PaperQA."
+        }
+      ],
+      "retrieval_latency_ms": 16869.842200074345,
+      "generation_latency_ms": 0.00100000761449337,
+      "end_to_end_latency_ms": 16869.843800086528,
+      "supported": true,
+      "expected_answerability": "answerable",
+      "reference_answer": "Full hallucination, citation inaccuracy and context irrelevance; zero in each category among 237 PaperQA citations. All 237 were assessed for context irrelevance by GPT-4 and 25 additionally checked by experts.",
+      "reference_abstention_reason": null
+    },
+    {
+      "question_id": "Q07",
+      "paper_scope": [
+        "174197a6-3a61-40de-a554-39b96c6b9ca3",
+        "a85c69e3-9358-469c-9244-d878e4108260"
+      ],
+      "supported": false,
+      "skip_reason": "multi-paper",
+      "expected_answerability": "answerable",
+      "reference_answer": "QASPER evaluates QA and evidence selection within a given full paper; LitQA evaluates retrieval and accurate answering of expert-written questions requiring recent literature.",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "Q08",
+      "paper_scope": [
+        "174197a6-3a61-40de-a554-39b96c6b9ca3",
+        "a85c69e3-9358-469c-9244-d878e4108260"
+      ],
+      "supported": false,
+      "skip_reason": "multi-paper",
+      "expected_answerability": "answerable",
+      "reference_answer": "QASPER annotators label answerability from the paper; PaperQA can search again or gather more evidence and instructs the answer model to abstain when context is insufficient.",
+      "abstention_reason": null
+    },
+    {
+      "question_id": "Q09",
+      "paper_scope": [
+        "a85c69e3-9358-469c-9244-d878e4108260"
+      ],
+      "answerable": false,
+      "answer": null,
+      "abstention_reason": "The supplied paper does not contain information needed to answer this question.",
+      "citations": [],
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "chunk_id": "26cd15e5-5762-57ce-aeb1-be9431cc9ab6",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "chunk_index": 19,
+          "page_start": 6,
+          "page_end": 7,
+          "section": "5.2 R ESULTS",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "similarity": 0.7498663663864136,
+          "text": "Here we thoroughly evaluate PaperQA. We compare it against commercially available tools and hu-\nman performance on LitQA. Next, we ablate the components of PaperQA and look into hallucinated\ncitations. Finally, we evaluate PaperQA on several standard QA benchmarks.\nScientific Question Answering First, we compare PaperQA on LitQA with two pre-trained\nLLMs, AutoGPT and several commercially available tools for scientific research \u2013 Elicit, Scite\n6\nTable 2: Evaluation on LitQA. We compare PaperQA with other LLMs, the AutoGPT agent, and\ncommercial products that use RAG. AutoGPT was run with GPT-4, where other implementation\ndetails are given in the Appendix B. Elicit.AI was run on default settings, Perplexity was run in\nacademic mode, Perplexity Co-pilot was run on default settings (perplexity model, \u201call sources\u201d),\nand \u201cAssistant by Scite \u201d was run on default settings. Each question was run on a new context\n(thread) and all commercial products were evaluated on September 27, 2023. We report averages\nover a different number of runs for each.\nModel Samples\nResponse Score\nCorrect Incorrect Unsure Accuracy ( Correct\nAll ) Precision ( Correct\nSure )\nRandom 100 10.2 29.5 10.3 20.4% 25.7%\nHuman 5 33.4 4.6 12.0 66.8% 87.9%\nClaude-2 3 20.3 26.3 3.3 40.6% 43.6%\nGPT-4 3 16.7 16.3 17.0 33.4% 50.6%\nAutoGPT 3 20.7 7.3 22.0 41.4% 73.9%\nElicit 1 12.0 16.0 22.0 24.0% 42.9%\nScite 1 12.0 21.0 17.0 24.0% 36.4%\nPerplexity 1 9.0 10.0 31.0 18.0% 47.4%\nPerplexity (Co-pilot) 1 29.0 10.0 12.0 58.0% 74.4%"
+        },
+        {
+          "evidence_id": "E2",
+          "chunk_id": "cee7da63-4d2b-5d7f-bb8e-bd5b7a6efd3c",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "chunk_index": 27,
+          "page_start": 9,
+          "page_end": 9,
+          "section": "5.2 R ESULTS",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "similarity": 0.7406412959098816,
+          "text": "all bench-\nmarks and methods, we use zero-shot inference. While AutoGPT underperforms GPT-4, PaperQA\noutperforms GPT-4 in all datasets. We see that the biggest gap in performance, and the biggest im-\nprovement when equipping GPT-4 with PaperQA search is on PubMedQAblind. In Appendix F we\nfind that PaperQA matches the performance of GPT-4 that uses ground-truth context (which contains\nthe correct answer by design), showing it is able to retrieve context information that is on par with\nthe ground-truth one. We see a smaller gap between PaperQA and GPT-4 on MedQA, which we\nexplain with the fact that MedQA is based on medical examinations and requires knowledge found\nin textbooks, instead of academic papers. Finally, we make the observation that GPT-4, on average,\nperforms better with posteriori reasoning when using PaperQA."
+        },
+        {
+          "evidence_id": "E3",
+          "chunk_id": "b22daa1f-1623-5e1b-b7db-0d720c3355f6",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "chunk_index": 9,
+          "page_start": 4,
+          "page_end": 4,
+          "section": "3.1 P APER QA",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "similarity": 0.7078081965446472,
+          "text": "The PaperQA system is an agent shown in Figure 1. The fundamental operations of PaperQA\nare to find relevant papers from online databases, such as Arxiv 1 and Pubmed 2; gather text from\nthese papers; and synthesize information into a final answer. PaperQA\u2019s tools are composed of both\nexternal APIs and LLMs, described in detail below. Compared to a standard RAG, we make four key\ninnovations. First, we decompose parts of a RAG and provide them as tools to an agent. This allows\nfor some operations, such as search, to be performed multiple times, with different keywords, if the\nevidence collected is insufficient. Second, we use amap summarization step to gather evidence from\nmultiple sources followed by a reduce step to answer. The map-reduce step increases the amount of\nsources that can be considered, and provides a scratchpad [40], where the LLM can give intermediate\nevidence before formulating the final answer. Third, we utilise the LLM\u2019s ability to reason over text\nand provide numerical relevance scores for each chunk of text to the query question. In addition\nto the commonly used vector-embedding distances, we use these LLM-generated relevancy scores,\nadding another layer of retrieval. Finally, we make use of a priori and a posteriori prompting,\ntapping into the latent knowledge in LLMs."
+        },
+        {
+          "evidence_id": "E4",
+          "chunk_id": "720e1fce-700b-5831-ab59-fedd4abe6336",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "chunk_index": 4,
+          "page_start": 2,
+          "page_end": 2,
+          "section": "1 I NTRODUCTION",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "similarity": 0.7049932479858398,
+          "text": "ences.\nWe evaluate PaperQA on several standard multiple-choice datasets for evaluating LLMs, which as-\nsess the model\u2019s ability to answer questions with existing knowledge, but do not test the agents\u2019\nability to retrieve information. We modified PubMedQA [21] to remove the provided context (so\nit is closed-book) and found PaperQA beats GPT-4 by 30 points (57.9% to 86.3%). PubMedQA is\nonly built on abstracts though, and so we construct a more difficult dataset that requires synthesizing\ninformation from one or multiple full-text research papers. We thus introduce a new dataset, LitQA,\ncomposed from recent literature, in order to test PaperQA\u2019s ability to retrieve information outside\nof the underlying LLM\u2019s pre-training data. PaperQA outperforms all models tested and commercial\ntools, and is comparable to human experts on LitQA on performance and time, but is significantly\ncheaper in terms of costs. Furthermore, PaperQA is competitive to state-of-the-art commercial tools\nfor scientific question answering. Finally, we find that PaperQA exhibits a better knowledge bound-\nary than competing tools, answering questions incorrectly at a lower rate, and instead, answering\nthat it is unsure."
+        },
+        {
+          "evidence_id": "E5",
+          "chunk_id": "cb8a495b-9838-59a3-ae8d-c49321942615",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "chunk_index": 29,
+          "page_start": 10,
+          "page_end": 10,
+          "section": "7 C ONCLUSION",
+          "title": "paperqa",
+          "filename": "evaluation/corpus/paperqa.pdf",
+          "similarity": 0.7030390501022339,
+          "text": "We introduced PaperQA, a Retrieval-Augmented Generative (RAG) agent that can answer scientific\nquestions better than other LLMs and commercial products. We found PaperQA to be more cost-\nefficient than humans, while still retaining its accuracy on par with human researchers. We measured\nthe hallucination rate of citations for recent LLMs to be between 40-60%, whereas we were not\nable to find a single hallucinated citation in PaperQA\u2019s responses. We also introduced LitQA \u2013\na benchmark of 50 questions that require retrieving information from full-text scientific papers.\nThe PaperQA system works independently of the underlying model, with various combinations of\nClaude-2, GPT-3.5, and GPT-4 providing strong results on LitQA. The most important attributes\nof PaperQA are its ability to dynamically use RAG tools, retrieve full-text papers, and iterate on\nthe answer through the agent\u2019s decision-making. We hope this open-source implementation of a\nscientific question-answering system illuminates the design of future RAG agents and tools that\nreduce hallucinations in LLMs. With such advancements, we believe scientific research will be\ncarried at a fraction of the cost and a multiple of the speed, spurring faster innovation within the\nnatural sciences. By augmenting researchers with a literature review tool, we aim to minimise the\ntime spend searching literature, and rather maximize the amount of productive hours spend carrying\nout deep thinking for scientific research.\nACKNOWLEDGMENTS"
+        }
+      ],
+      "retrieval_latency_ms": 17993.853699998,
+      "generation_latency_ms": 0.0010998919606208801,
+      "end_to_end_latency_ms": 17993.855199893005,
+      "supported": true,
+      "expected_answerability": "unanswerable",
+      "reference_answer": null,
+      "reference_abstention_reason": "Requested information is not reported in the selected source documents."
+    },
+    {
+      "question_id": "Q10",
+      "paper_scope": [
+        "174197a6-3a61-40de-a554-39b96c6b9ca3",
+        "a85c69e3-9358-469c-9244-d878e4108260"
+      ],
+      "supported": false,
+      "skip_reason": "multi-paper",
+      "expected_answerability": "unanswerable",
+      "reference_answer": null,
+      "abstention_reason": "Requested information is not reported in the selected source documents."
+    }
+  ],
+  "metrics": {
+    "answerability_accuracy": 1.0,
+    "citation_validity_rate": 1.0,
+    "supported_questions": 7,
+    "unsupported_questions": 3
+  },
+  "timestamp": "2026-12-12T13:33:14Z"
+}

@@ -1,0 +1,233 @@
+{
+  "dataset_id": "researchshastra_pilot_v1",
+  "page_numbering": "1-based PDF physical pages",
+  "corpus": [
+    {
+      "paper_key": "qasper",
+      "filename": "qasper.pdf",
+      "sha256": "b15b4378988ed4e553dd312eaf334411abcf1fb28c53b846d360435eb55cd193"
+    },
+    {
+      "paper_key": "paperqa",
+      "filename": "paperqa.pdf",
+      "sha256": "6b31783222422e0e5d1338df97dc0d833ed1dc8a998af2867eecfe009146689b"
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "Q01",
+      "paper_scope": [
+        "qasper"
+      ],
+      "question": "How many questions and research papers are in QASPER?",
+      "expected_answerability": "answerable",
+      "reference_answer": "5,049 questions across 1,585 NLP papers.",
+      "abstention_reason": null,
+      "gold_evidence": [
+        {
+          "paper_key": "qasper",
+          "pdf_page": 2,
+          "section": "Introduction",
+          "text_anchor": "Q ASPER contains 5,049 questions over 1,585"
+        }
+      ],
+      "requires_multi_paper": false
+    },
+    {
+      "question_id": "Q02",
+      "paper_scope": [
+        "qasper"
+      ],
+      "question": "How did QASPER separate question writing from answer annotation?",
+      "expected_answerability": "answerable",
+      "reference_answer": "Question writers saw titles and abstracts only; separate answer annotators saw full text, figures and tables, decided answerability and selected minimal evidence and answers.",
+      "abstention_reason": null,
+      "gold_evidence": [
+        {
+          "paper_key": "qasper",
+          "pdf_page": 2,
+          "section": "2.2",
+          "text_anchor": "Annotators were displayed only the"
+        },
+        {
+          "paper_key": "qasper",
+          "pdf_page": 3,
+          "section": "2.2",
+          "text_anchor": "Make a binary decision as to whether the ques-"
+        }
+      ],
+      "requires_multi_paper": false
+    },
+    {
+      "question_id": "Q03",
+      "paper_scope": [
+        "qasper"
+      ],
+      "question": "How are Answer-F1 and Evidence-F1 calculated in QASPER?",
+      "expected_answerability": "answerable",
+      "reference_answer": "Span-level F1 for answers; set F1 over paragraphs, figures and tables for evidence; maximum across references when multiple exist.",
+      "abstention_reason": null,
+      "gold_evidence": [
+        {
+          "paper_key": "qasper",
+          "pdf_page": 5,
+          "section": "4.1",
+          "text_anchor": "Evaluation metrics"
+        }
+      ],
+      "requires_multi_paper": false
+    },
+    {
+      "question_id": "Q04",
+      "paper_scope": [
+        "paperqa"
+      ],
+      "question": "How does PaperQA retrieve, diversify and rank evidence?",
+      "expected_answerability": "answerable",
+      "reference_answer": "Embed questions and chunks, vector search with MMR, summarize chunks with an LLM and score relevance from 1 to 10, then select top-k by score.",
+      "abstention_reason": null,
+      "gold_evidence": [
+        {
+          "paper_key": "paperqa",
+          "pdf_page": 4,
+          "section": "3.2",
+          "text_anchor": "with maximal marginal relevance search"
+        },
+        {
+          "paper_key": "paperqa",
+          "pdf_page": 5,
+          "section": "3.2",
+          "text_anchor": "The returned chunks are then sorted by score"
+        }
+      ],
+      "requires_multi_paper": false
+    },
+    {
+      "question_id": "Q05",
+      "paper_scope": [
+        "paperqa"
+      ],
+      "question": "What accuracy and precision did PaperQA and humans achieve on LitQA in Table 2?",
+      "expected_answerability": "answerable",
+      "reference_answer": "PaperQA: 69.5% accuracy, 87.9% precision; humans: 66.8% accuracy, 87.9% precision.",
+      "abstention_reason": null,
+      "gold_evidence": [
+        {
+          "paper_key": "paperqa",
+          "pdf_page": 7,
+          "section": "Table 2",
+          "text_anchor": "69.5%"
+        },
+        {
+          "paper_key": "paperqa",
+          "pdf_page": 7,
+          "section": "Table 2",
+          "text_anchor": "66.8%"
+        }
+      ],
+      "requires_multi_paper": false
+    },
+    {
+      "question_id": "Q06",
+      "paper_scope": [
+        "paperqa"
+      ],
+      "question": "What citation hallucination categories and results did PaperQA report, and how was context irrelevance checked?",
+      "expected_answerability": "answerable",
+      "reference_answer": "Full hallucination, citation inaccuracy and context irrelevance; zero in each category among 237 PaperQA citations. All 237 were assessed for context irrelevance by GPT-4 and 25 additionally checked by experts.",
+      "abstention_reason": null,
+      "gold_evidence": [
+        {
+          "paper_key": "paperqa",
+          "pdf_page": 8,
+          "section": "Table 4",
+          "text_anchor": "For context irrelevance only"
+        }
+      ],
+      "requires_multi_paper": false
+    },
+    {
+      "question_id": "Q07",
+      "paper_scope": [
+        "qasper",
+        "paperqa"
+      ],
+      "question": "How do QASPER and LitQA differ in their scientific QA evaluation?",
+      "expected_answerability": "answerable",
+      "reference_answer": "QASPER evaluates QA and evidence selection within a given full paper; LitQA evaluates retrieval and accurate answering of expert-written questions requiring recent literature.",
+      "abstention_reason": null,
+      "gold_evidence": [
+        {
+          "paper_key": "qasper",
+          "pdf_page": 2,
+          "section": "Introduction",
+          "text_anchor": "entire papers"
+        },
+        {
+          "paper_key": "paperqa",
+          "pdf_page": 5,
+          "section": "4",
+          "text_anchor": "LitQA thus evaluates"
+        }
+      ],
+      "requires_multi_paper": true
+    },
+    {
+      "question_id": "Q08",
+      "paper_scope": [
+        "qasper",
+        "paperqa"
+      ],
+      "question": "How do QASPER and PaperQA handle insufficient evidence?",
+      "expected_answerability": "answerable",
+      "reference_answer": "QASPER annotators label answerability from the paper; PaperQA can search again or gather more evidence and instructs the answer model to abstain when context is insufficient.",
+      "abstention_reason": null,
+      "gold_evidence": [
+        {
+          "paper_key": "qasper",
+          "pdf_page": 3,
+          "section": "2.2",
+          "text_anchor": "Make a binary decision"
+        },
+        {
+          "paper_key": "paperqa",
+          "pdf_page": 4,
+          "section": "3.2",
+          "text_anchor": "have enough evidence"
+        },
+        {
+          "paper_key": "paperqa",
+          "pdf_page": 5,
+          "section": "3.2",
+          "text_anchor": "the context provides insufficient information"
+        }
+      ],
+      "requires_multi_paper": true
+    },
+    {
+      "question_id": "Q09",
+      "paper_scope": [
+        "paperqa"
+      ],
+      "question": "What Recall@5 did PaperQA report using BAAI/bge-base-en-v1.5 with reciprocal rank fusion?",
+      "expected_answerability": "unanswerable",
+      "reference_answer": null,
+      "abstention_reason": "Requested information is not reported in the selected source documents.",
+      "gold_evidence": [],
+      "requires_multi_paper": false
+    },
+    {
+      "question_id": "Q10",
+      "paper_scope": [
+        "qasper",
+        "paperqa"
+      ],
+      "question": "What was the population of Japan in 2026?",
+      "expected_answerability": "unanswerable",
+      "reference_answer": null,
+      "abstention_reason": "Requested information is not reported in the selected source documents.",
+      "gold_evidence": [],
+      "requires_multi_paper": true
+    }
+  ]
+}

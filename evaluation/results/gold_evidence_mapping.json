@@ -1,0 +1,244 @@
+{
+  "Q01": [
+    {
+      "gold_evidence": {
+        "paper_key": "qasper",
+        "pdf_page": 2,
+        "section": "Introduction",
+        "text_anchor": "Q ASPER contains 5,049 questions over 1,585"
+      },
+      "matched_chunk_index": 5,
+      "matched_chunk_id": "d77ec917-17b1-5803-a218-fdf4c1e7de4a",
+      "matched_section": "4.4 Results",
+      "matched_pages": [
+        1,
+        2
+      ],
+      "anchor_found_in_text": false
+    }
+  ],
+  "Q02": [
+    {
+      "gold_evidence": {
+        "paper_key": "qasper",
+        "pdf_page": 2,
+        "section": "2.2",
+        "text_anchor": "Annotators were displayed only the"
+      },
+      "matched_chunk_index": 8,
+      "matched_chunk_id": "9130e010-b65b-5751-894d-9f1f43979e59",
+      "matched_section": "4.4 Results",
+      "matched_pages": [
+        2,
+        3
+      ],
+      "anchor_found_in_text": true
+    },
+    {
+      "gold_evidence": {
+        "paper_key": "qasper",
+        "pdf_page": 3,
+        "section": "2.2",
+        "text_anchor": "Make a binary decision as to whether the ques-"
+      },
+      "matched_chunk_index": 9,
+      "matched_chunk_id": "73f371fb-1d21-52f6-a9de-81fc63a2b79a",
+      "matched_section": "4.4 Results",
+      "matched_pages": [
+        3,
+        3
+      ],
+      "anchor_found_in_text": true
+    }
+  ],
+  "Q03": [
+    {
+      "gold_evidence": {
+        "paper_key": "qasper",
+        "pdf_page": 5,
+        "section": "4.1",
+        "text_anchor": "Evaluation metrics"
+      },
+      "matched_chunk_index": 15,
+      "matched_chunk_id": "0476cd64-3034-584f-b402-68b628dd533d",
+      "matched_section": "4.4 Results",
+      "matched_pages": [
+        4,
+        5
+      ],
+      "anchor_found_in_text": true
+    }
+  ],
+  "Q04": [
+    {
+      "gold_evidence": {
+        "paper_key": "paperqa",
+        "pdf_page": 4,
+        "section": "3.2",
+        "text_anchor": "with maximal marginal relevance search"
+      },
+      "matched_chunk_index": 11,
+      "matched_chunk_id": "dcdeb6a8-1f78-5506-add8-b500a0d2f68c",
+      "matched_section": "3.2 T OOLS",
+      "matched_pages": [
+        4,
+        5
+      ],
+      "anchor_found_in_text": true
+    },
+    {
+      "gold_evidence": {
+        "paper_key": "paperqa",
+        "pdf_page": 5,
+        "section": "3.2",
+        "text_anchor": "The returned chunks are then sorted by score"
+      },
+      "matched_chunk_index": 11,
+      "matched_chunk_id": "dcdeb6a8-1f78-5506-add8-b500a0d2f68c",
+      "matched_section": "3.2 T OOLS",
+      "matched_pages": [
+        4,
+        5
+      ],
+      "anchor_found_in_text": true
+    }
+  ],
+  "Q05": [
+    {
+      "gold_evidence": {
+        "paper_key": "paperqa",
+        "pdf_page": 7,
+        "section": "Table 2",
+        "text_anchor": "69.5%"
+      },
+      "matched_chunk_index": 20,
+      "matched_chunk_id": "72696375-b5b0-58a0-b257-36cbce873cc4",
+      "matched_section": "5.2 R ESULTS",
+      "matched_pages": [
+        7,
+        7
+      ],
+      "anchor_found_in_text": true
+    },
+    {
+      "gold_evidence": {
+        "paper_key": "paperqa",
+        "pdf_page": 7,
+        "section": "Table 2",
+        "text_anchor": "66.8%"
+      },
+      "matched_chunk_index": 19,
+      "matched_chunk_id": "26cd15e5-5762-57ce-aeb1-be9431cc9ab6",
+      "matched_section": "5.2 R ESULTS",
+      "matched_pages": [
+        6,
+        7
+      ],
+      "anchor_found_in_text": true
+    }
+  ],
+  "Q06": [
+    {
+      "gold_evidence": {
+        "paper_key": "paperqa",
+        "pdf_page": 8,
+        "section": "Table 4",
+        "text_anchor": "For context irrelevance only"
+      },
+      "matched_chunk_index": 23,
+      "matched_chunk_id": "9dbfa7bd-8913-5ce0-8ace-15caab4f5d37",
+      "matched_section": "5.2 R ESULTS",
+      "matched_pages": [
+        8,
+        8
+      ],
+      "anchor_found_in_text": true
+    }
+  ],
+  "Q07": [
+    {
+      "gold_evidence": {
+        "paper_key": "qasper",
+        "pdf_page": 2,
+        "section": "Introduction",
+        "text_anchor": "entire papers"
+      },
+      "matched_chunk_index": 6,
+      "matched_chunk_id": "934bced1-c794-5013-a50a-7e8f3c844b72",
+      "matched_section": "4.4 Results",
+      "matched_pages": [
+        2,
+        2
+      ],
+      "anchor_found_in_text": true
+    },
+    {
+      "gold_evidence": {
+        "paper_key": "paperqa",
+        "pdf_page": 5,
+        "section": "4",
+        "text_anchor": "LitQA thus evaluates"
+      },
+      "matched_chunk_index": 14,
+      "matched_chunk_id": "c9668f0f-864a-5d80-b3a7-266db681f8f1",
+      "matched_section": "4 T HE LITQA D ATASET",
+      "matched_pages": [
+        5,
+        6
+      ],
+      "anchor_found_in_text": true
+    }
+  ],
+  "Q08": [
+    {
+      "gold_evidence": {
+        "paper_key": "qasper",
+        "pdf_page": 3,
+        "section": "2.2",
+        "text_anchor": "Make a binary decision"
+      },
+      "matched_chunk_index": 9,
+      "matched_chunk_id": "73f371fb-1d21-52f6-a9de-81fc63a2b79a",
+      "matched_section": "4.4 Results",
+      "matched_pages": [
+        3,
+        3
+      ],
+      "anchor_found_in_text": true
+    },
+    {
+      "gold_evidence": {
+        "paper_key": "paperqa",
+        "pdf_page": 4,
+        "section": "3.2",
+        "text_anchor": "have enough evidence"
+      },
+      "matched_chunk_index": 10,
+      "matched_chunk_id": "d1d31d5d-3a33-52ed-8ade-22321ad9b6fc",
+      "matched_section": "3.2 T OOLS",
+      "matched_pages": [
+        4,
+        4
+      ],
+      "anchor_found_in_text": true
+    },
+    {
+      "gold_evidence": {
+        "paper_key": "paperqa",
+        "pdf_page": 5,
+        "section": "3.2",
+        "text_anchor": "the context provides insufficient information"
+      },
+      "matched_chunk_index": 12,
+      "matched_chunk_id": "19d3d9e4-7130-5d23-971f-f9dd156215f7",
+      "matched_section": "3.2 T OOLS",
+      "matched_pages": [
+        5,
+        5
+      ],
+      "anchor_found_in_text": true
+    }
+  ],
+  "Q09": [],
+  "Q10": []
+}

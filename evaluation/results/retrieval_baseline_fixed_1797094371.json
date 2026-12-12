@@ -1,0 +1,903 @@
+{
+  "dataset": "researchshastra_pilot_v1",
+  "config": {
+    "embedding_model": "BAAI/bge-base-en-v1.5",
+    "embedding_dim": 768,
+    "chunking_max_chars": 1500,
+    "chunking_overlap": 200,
+    "retrieval_top_k": 5,
+    "similarity_threshold": 0.25,
+    "git_revision": "6a12feb"
+  },
+  "retrieval_results": [
+    {
+      "retrieved_chunks": [
+        {
+          "evidence_id": "E1",
+          "chunk_id": "0476cd64-3034-584f-b402-68b628dd533d",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "similarity": 0.7253379821777344,
+          "page_start": 4,
+          "page_end": 5,
+          "section": "4.4 Results"
+        },
+        {
+          "evidence_id": "E2",
+          "chunk_id": "934bced1-c794-5013-a50a-7e8f3c844b72",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "similarity": 0.7225632667541504,
+          "page_start": 2,
+          "page_end": 2,
+          "section": "4.4 Results"
+        },
+        {
+          "evidence_id": "E3",
+          "chunk_id": "6ec6fcdd-06f4-5bf8-96e4-3feb2fab1792",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "similarity": 0.7199121713638306,
+          "page_start": 3,
+          "page_end": 3,
+          "section": "4.4 Results"
+        },
+        {
+          "evidence_id": "E4",
+          "chunk_id": "d77ec917-17b1-5803-a218-fdf4c1e7de4a",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "similarity": 0.7175726890563965,
+          "page_start": 1,
+          "page_end": 2,
+          "section": "4.4 Results"
+        },
+        {
+          "evidence_id": "E5",
+          "chunk_id": "ede6998d-4a97-5b6f-ad0b-1a820cfea19e",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "similarity": 0.7030708193778992,
+          "page_start": 8,
+          "page_end": 8,
+          "section": "6 Related Work"
+        },
+        {
+          "evidence_id": "E6",
+          "chunk_id": "b357603d-0aee-57f6-ad1f-a832edd2b36e",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "similarity": 0.7021651268005371,
+          "page_start": 4,
+          "page_end": 4,
+          "section": "4.4 Results"
+        },
+        {
+          "evidence_id": "E7",
+          "chunk_id": "0957ea62-067d-5a08-8310-482dd51d9308",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "similarity": 0.692436695098877,
+          "page_start": 8,
+          "page_end": 9,
+          "section": "7 Conclusion"
+        },
+        {
+          "evidence_id": "E8",
+          "chunk_id": "8090d5ba-901b-526d-84ae-ce3a80c955dd",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "similarity": 0.6811358332633972,
+          "page_start": 9,
+          "page_end": 10,
+          "section": "7 Conclusion"
+        },
+        {
+          "evidence_id": "E9",
+          "chunk_id": "8e19cf41-8c28-51b3-bb01-d14d8c9461c5",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "similarity": 0.678241491317749,
+          "page_start": 5,
+          "page_end": 5,
+          "section": "4.4 Results"
+        },
+        {
+          "evidence_id": "E10",
+          "chunk_id": "ea04bdde-31bd-53f9-8399-f74646a100ea",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "similarity": 0.6635775566101074,
+          "page_start": 1,
+          "page_end": 1,
+          "section": "Abstract"
+        }
+      ],
+      "retrieval_latency_ms": 17512.216400005855,
+      "error": null,
+      "question_id": "Q01",
+      "evaluable": true
+    },
+    {
+      "retrieved_chunks": [
+        {
+          "evidence_id": "E1",
+          "chunk_id": "b357603d-0aee-57f6-ad1f-a832edd2b36e",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "similarity": 0.7521935105323792,
+          "page_start": 4,
+          "page_end": 4,
+          "section": "4.4 Results"
+        },
+        {
+          "evidence_id": "E2",
+          "chunk_id": "d77ec917-17b1-5803-a218-fdf4c1e7de4a",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "similarity": 0.7481805086135864,
+          "page_start": 1,
+          "page_end": 2,
+          "section": "4.4 Results"
+        },
+        {
+          "evidence_id": "E3",
+          "chunk_id": "73f371fb-1d21-52f6-a9de-81fc63a2b79a",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "similarity": 0.7437174320220947,
+          "page_start": 3,
+          "page_end": 3,
+          "section": "4.4 Results"
+        },
+        {
+          "evidence_id": "E4",
+          "chunk_id": "0476cd64-3034-584f-b402-68b628dd533d",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "similarity": 0.7327414751052856,
+          "page_start": 4,
+          "page_end": 5,
+          "section": "4.4 Results"
+        },
+        {
+          "evidence_id": "E5",
+          "chunk_id": "1383dbad-0706-576d-9356-9c5f3c0efcd5",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "similarity": 0.7318052053451538,
+          "page_start": 8,
+          "page_end": 8,
+          "section": "6 Related Work"
+        },
+        {
+          "evidence_id": "E6",
+          "chunk_id": "0957ea62-067d-5a08-8310-482dd51d9308",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "similarity": 0.7302199602127075,
+          "page_start": 8,
+          "page_end": 9,
+          "section": "7 Conclusion"
+        },
+        {
+          "evidence_id": "E7",
+          "chunk_id": "934bced1-c794-5013-a50a-7e8f3c844b72",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "similarity": 0.7274598479270935,
+          "page_start": 2,
+          "page_end": 2,
+          "section": "4.4 Results"
+        },
+        {
+          "evidence_id": "E8",
+          "chunk_id": "be14cbdb-e954-5a0e-88dd-4807e54ce8ff",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "similarity": 0.7256007194519043,
+          "page_start": 3,
+          "page_end": 3,
+          "section": "4.4 Results"
+        },
+        {
+          "evidence_id": "E9",
+          "chunk_id": "8090d5ba-901b-526d-84ae-ce3a80c955dd",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "similarity": 0.7194069623947144,
+          "page_start": 9,
+          "page_end": 10,
+          "section": "7 Conclusion"
+        },
+        {
+          "evidence_id": "E10",
+          "chunk_id": "6ec6fcdd-06f4-5bf8-96e4-3feb2fab1792",
+          "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+          "similarity": 0.7145740389823914,
+          "page_start": 3,
+          "page_end": 3,
+          "section": "4.4 Results"
+        }
+      ],
+      "retrieval_latency_ms": 2405.892899958417,
+      "error": null,
+      "question_id": "Q02",
+      "evaluable": true
+    },
+    {
+      "retrieved_chunks": [],
+      "retrieval_latency_ms": 30013.786100083962,
+      "error": "HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=30)",
+      "question_id": "Q03",
+      "evaluable": true
+    },
+    {
+      "retrieved_chunks": [
+        {
+          "evidence_id": "E1",
+          "chunk_id": "b22daa1f-1623-5e1b-b7db-0d720c3355f6",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.8131333589553833,
+          "page_start": 4,
+          "page_end": 4,
+          "section": "3.1 P APER QA"
+        },
+        {
+          "evidence_id": "E2",
+          "chunk_id": "fac58b28-8e27-5d03-bb8e-7c5b8911b16e",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7817202806472778,
+          "page_start": 19,
+          "page_end": 19,
+          "section": "F Q UALITY OF DISCOVERED EVIDENCE"
+        },
+        {
+          "evidence_id": "E3",
+          "chunk_id": "d1d31d5d-3a33-52ed-8ade-22321ad9b6fc",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7690538763999939,
+          "page_start": 4,
+          "page_end": 4,
+          "section": "3.2 T OOLS"
+        },
+        {
+          "evidence_id": "E4",
+          "chunk_id": "a57a8e63-79a0-5ca9-a5bd-190c171439d5",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7680416703224182,
+          "page_start": 9,
+          "page_end": 9,
+          "section": "6 L IMITATIONS"
+        },
+        {
+          "evidence_id": "E5",
+          "chunk_id": "125fc9c9-dd8e-5d6f-9123-5bd50ff7b195",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7665891647338867,
+          "page_start": 6,
+          "page_end": 6,
+          "section": "5 E XPERIMENTS"
+        },
+        {
+          "evidence_id": "E6",
+          "chunk_id": "cee7da63-4d2b-5d7f-bb8e-bd5b7a6efd3c",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7657620310783386,
+          "page_start": 9,
+          "page_end": 9,
+          "section": "5.2 R ESULTS"
+        },
+        {
+          "evidence_id": "E7",
+          "chunk_id": "720e1fce-700b-5831-ab59-fedd4abe6336",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7624558210372925,
+          "page_start": 2,
+          "page_end": 2,
+          "section": "1 I NTRODUCTION"
+        },
+        {
+          "evidence_id": "E8",
+          "chunk_id": "cb8a495b-9838-59a3-ae8d-c49321942615",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7576988339424133,
+          "page_start": 10,
+          "page_end": 10,
+          "section": "7 C ONCLUSION"
+        },
+        {
+          "evidence_id": "E9",
+          "chunk_id": "fb6d1769-38c5-5c69-a703-630d8e6e2b22",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7575826644897461,
+          "page_start": 18,
+          "page_end": 19,
+          "section": "C.2 F ULL -T EXT RETRIEVAL METRIC"
+        },
+        {
+          "evidence_id": "E10",
+          "chunk_id": "26cd15e5-5762-57ce-aeb1-be9431cc9ab6",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7525359988212585,
+          "page_start": 6,
+          "page_end": 7,
+          "section": "5.2 R ESULTS"
+        }
+      ],
+      "retrieval_latency_ms": 1533.9594000251964,
+      "error": null,
+      "question_id": "Q04",
+      "evaluable": true
+    },
+    {
+      "retrieved_chunks": [
+        {
+          "evidence_id": "E1",
+          "chunk_id": "26cd15e5-5762-57ce-aeb1-be9431cc9ab6",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.8180728554725647,
+          "page_start": 6,
+          "page_end": 7,
+          "section": "5.2 R ESULTS"
+        },
+        {
+          "evidence_id": "E2",
+          "chunk_id": "a57a8e63-79a0-5ca9-a5bd-190c171439d5",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7671074867248535,
+          "page_start": 9,
+          "page_end": 9,
+          "section": "6 L IMITATIONS"
+        },
+        {
+          "evidence_id": "E3",
+          "chunk_id": "125fc9c9-dd8e-5d6f-9123-5bd50ff7b195",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7667765617370605,
+          "page_start": 6,
+          "page_end": 6,
+          "section": "5 E XPERIMENTS"
+        },
+        {
+          "evidence_id": "E4",
+          "chunk_id": "72696375-b5b0-58a0-b257-36cbce873cc4",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.759615421295166,
+          "page_start": 7,
+          "page_end": 7,
+          "section": "5.2 R ESULTS"
+        },
+        {
+          "evidence_id": "E5",
+          "chunk_id": "87513912-3ee0-5085-aad1-53837834b94f",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7572841644287109,
+          "page_start": 7,
+          "page_end": 7,
+          "section": "5.2 R ESULTS"
+        },
+        {
+          "evidence_id": "E6",
+          "chunk_id": "c9668f0f-864a-5d80-b3a7-266db681f8f1",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.751624584197998,
+          "page_start": 5,
+          "page_end": 6,
+          "section": "4 T HE LITQA D ATASET"
+        },
+        {
+          "evidence_id": "E7",
+          "chunk_id": "720e1fce-700b-5831-ab59-fedd4abe6336",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7452576756477356,
+          "page_start": 2,
+          "page_end": 2,
+          "section": "1 I NTRODUCTION"
+        },
+        {
+          "evidence_id": "E8",
+          "chunk_id": "cee7da63-4d2b-5d7f-bb8e-bd5b7a6efd3c",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7420381307601929,
+          "page_start": 9,
+          "page_end": 9,
+          "section": "5.2 R ESULTS"
+        },
+        {
+          "evidence_id": "E9",
+          "chunk_id": "f950db47-5e7b-5efa-8cb3-6cf74848dbc0",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7361178398132324,
+          "page_start": 6,
+          "page_end": 6,
+          "section": "4 T HE LITQA D ATASET"
+        },
+        {
+          "evidence_id": "E10",
+          "chunk_id": "4b13b590-dd2b-52b9-8086-d599908ffa93",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7295160293579102,
+          "page_start": 7,
+          "page_end": 8,
+          "section": "5.2 R ESULTS"
+        }
+      ],
+      "retrieval_latency_ms": 24567.9259999888,
+      "error": null,
+      "question_id": "Q05",
+      "evaluable": true
+    },
+    {
+      "retrieved_chunks": [
+        {
+          "evidence_id": "E1",
+          "chunk_id": "eac71a2f-6ca1-5ee7-96fb-67764a73ccfd",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.8235929608345032,
+          "page_start": 8,
+          "page_end": 8,
+          "section": "5.2 R ESULTS"
+        },
+        {
+          "evidence_id": "E2",
+          "chunk_id": "c2f4941f-e6b7-5c0e-931c-da5977494bf6",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7797131538391113,
+          "page_start": 8,
+          "page_end": 9,
+          "section": "5.2 R ESULTS"
+        },
+        {
+          "evidence_id": "E3",
+          "chunk_id": "125fc9c9-dd8e-5d6f-9123-5bd50ff7b195",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7735031843185425,
+          "page_start": 6,
+          "page_end": 6,
+          "section": "5 E XPERIMENTS"
+        },
+        {
+          "evidence_id": "E4",
+          "chunk_id": "26cd15e5-5762-57ce-aeb1-be9431cc9ab6",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7597851157188416,
+          "page_start": 6,
+          "page_end": 7,
+          "section": "5.2 R ESULTS"
+        },
+        {
+          "evidence_id": "E5",
+          "chunk_id": "fac58b28-8e27-5d03-bb8e-7c5b8911b16e",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7579694390296936,
+          "page_start": 19,
+          "page_end": 19,
+          "section": "F Q UALITY OF DISCOVERED EVIDENCE"
+        },
+        {
+          "evidence_id": "E6",
+          "chunk_id": "a57a8e63-79a0-5ca9-a5bd-190c171439d5",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7511856555938721,
+          "page_start": 9,
+          "page_end": 9,
+          "section": "6 L IMITATIONS"
+        },
+        {
+          "evidence_id": "E7",
+          "chunk_id": "cb8a495b-9838-59a3-ae8d-c49321942615",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.740379273891449,
+          "page_start": 10,
+          "page_end": 10,
+          "section": "7 C ONCLUSION"
+        },
+        {
+          "evidence_id": "E8",
+          "chunk_id": "9dbfa7bd-8913-5ce0-8ace-15caab4f5d37",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7320477366447449,
+          "page_start": 8,
+          "page_end": 8,
+          "section": "5.2 R ESULTS"
+        },
+        {
+          "evidence_id": "E9",
+          "chunk_id": "46151d4c-45b7-532f-8f9d-816839e18438",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7284755706787109,
+          "page_start": 1,
+          "page_end": 1,
+          "section": "ABSTRACT"
+        },
+        {
+          "evidence_id": "E10",
+          "chunk_id": "cee7da63-4d2b-5d7f-bb8e-bd5b7a6efd3c",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7179247736930847,
+          "page_start": 9,
+          "page_end": 9,
+          "section": "5.2 R ESULTS"
+        }
+      ],
+      "retrieval_latency_ms": 27650.654900004156,
+      "error": null,
+      "question_id": "Q06",
+      "evaluable": true
+    },
+    {
+      "retrieved_chunks": [],
+      "retrieval_latency_ms": 30004.78020007722,
+      "error": "HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=30)",
+      "question_id": "Q07",
+      "evaluable": false
+    },
+    {
+      "retrieved_chunks": [],
+      "retrieval_latency_ms": 30022.226899978705,
+      "error": "HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=30)",
+      "question_id": "Q08",
+      "evaluable": false
+    },
+    {
+      "retrieved_chunks": [
+        {
+          "evidence_id": "E1",
+          "chunk_id": "26cd15e5-5762-57ce-aeb1-be9431cc9ab6",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7498663663864136,
+          "page_start": 6,
+          "page_end": 7,
+          "section": "5.2 R ESULTS"
+        },
+        {
+          "evidence_id": "E2",
+          "chunk_id": "cee7da63-4d2b-5d7f-bb8e-bd5b7a6efd3c",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7406412959098816,
+          "page_start": 9,
+          "page_end": 9,
+          "section": "5.2 R ESULTS"
+        },
+        {
+          "evidence_id": "E3",
+          "chunk_id": "b22daa1f-1623-5e1b-b7db-0d720c3355f6",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7078081965446472,
+          "page_start": 4,
+          "page_end": 4,
+          "section": "3.1 P APER QA"
+        },
+        {
+          "evidence_id": "E4",
+          "chunk_id": "720e1fce-700b-5831-ab59-fedd4abe6336",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7049932479858398,
+          "page_start": 2,
+          "page_end": 2,
+          "section": "1 I NTRODUCTION"
+        },
+        {
+          "evidence_id": "E5",
+          "chunk_id": "cb8a495b-9838-59a3-ae8d-c49321942615",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7030390501022339,
+          "page_start": 10,
+          "page_end": 10,
+          "section": "7 C ONCLUSION"
+        },
+        {
+          "evidence_id": "E6",
+          "chunk_id": "72696375-b5b0-58a0-b257-36cbce873cc4",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7012802958488464,
+          "page_start": 7,
+          "page_end": 7,
+          "section": "5.2 R ESULTS"
+        },
+        {
+          "evidence_id": "E7",
+          "chunk_id": "fb6d1769-38c5-5c69-a703-630d8e6e2b22",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.700986921787262,
+          "page_start": 18,
+          "page_end": 19,
+          "section": "C.2 F ULL -T EXT RETRIEVAL METRIC"
+        },
+        {
+          "evidence_id": "E8",
+          "chunk_id": "a57a8e63-79a0-5ca9-a5bd-190c171439d5",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.7002276182174683,
+          "page_start": 9,
+          "page_end": 9,
+          "section": "6 L IMITATIONS"
+        },
+        {
+          "evidence_id": "E9",
+          "chunk_id": "18886a04-5943-551c-ade5-d90ce13d3d07",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.700213611125946,
+          "page_start": 18,
+          "page_end": 18,
+          "section": "C.1 A BSTRACT RETRIEVAL METRIC"
+        },
+        {
+          "evidence_id": "E10",
+          "chunk_id": "fac58b28-8e27-5d03-bb8e-7c5b8911b16e",
+          "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+          "similarity": 0.6987913846969604,
+          "page_start": 19,
+          "page_end": 19,
+          "section": "F Q UALITY OF DISCOVERED EVIDENCE"
+        }
+      ],
+      "retrieval_latency_ms": 1196.996200014837,
+      "error": null,
+      "question_id": "Q09",
+      "evaluable": false
+    },
+    {
+      "retrieved_chunks": [],
+      "retrieval_latency_ms": 30007.995799998753,
+      "error": "HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=30)",
+      "question_id": "Q10",
+      "evaluable": false
+    }
+  ],
+  "metrics": {
+    "recall_at_1": 0.08333333333333333,
+    "recall_at_3": 0.16666666666666666,
+    "recall_at_5": 0.4166666666666667,
+    "recall_at_10": 0.5833333333333334,
+    "precision_at_1": 0.16666666666666666,
+    "precision_at_3": 0.1111111111111111,
+    "precision_at_5": 0.13333333333333333,
+    "precision_at_10": 0.08333333333333333,
+    "mrr": 0.2847222222222222,
+    "evaluated_questions": 6,
+    "evidence_precision": 0.08333333333333333,
+    "evidence_recall": 0.5833333333333334,
+    "evidence_f1": 0.14583333333333331
+  },
+  "evidence_mapping": {
+    "Q01": [
+      {
+        "gold_evidence": {
+          "paper_key": "qasper",
+          "pdf_page": 2,
+          "section": "Introduction",
+          "text_anchor": "Q ASPER contains 5,049 questions over 1,585"
+        },
+        "matched_chunk_index": 5,
+        "matched_chunk_id": "d77ec917-17b1-5803-a218-fdf4c1e7de4a",
+        "matched_section": "4.4 Results",
+        "matched_pages": [
+          1,
+          2
+        ],
+        "anchor_found_in_text": false
+      }
+    ],
+    "Q02": [
+      {
+        "gold_evidence": {
+          "paper_key": "qasper",
+          "pdf_page": 2,
+          "section": "2.2",
+          "text_anchor": "Annotators were displayed only the"
+        },
+        "matched_chunk_index": 8,
+        "matched_chunk_id": "9130e010-b65b-5751-894d-9f1f43979e59",
+        "matched_section": "4.4 Results",
+        "matched_pages": [
+          2,
+          3
+        ],
+        "anchor_found_in_text": true
+      },
+      {
+        "gold_evidence": {
+          "paper_key": "qasper",
+          "pdf_page": 3,
+          "section": "2.2",
+          "text_anchor": "Make a binary decision as to whether the ques-"
+        },
+        "matched_chunk_index": 9,
+        "matched_chunk_id": "73f371fb-1d21-52f6-a9de-81fc63a2b79a",
+        "matched_section": "4.4 Results",
+        "matched_pages": [
+          3,
+          3
+        ],
+        "anchor_found_in_text": true
+      }
+    ],
+    "Q03": [
+      {
+        "gold_evidence": {
+          "paper_key": "qasper",
+          "pdf_page": 5,
+          "section": "4.1",
+          "text_anchor": "Evaluation metrics"
+        },
+        "matched_chunk_index": 15,
+        "matched_chunk_id": "0476cd64-3034-584f-b402-68b628dd533d",
+        "matched_section": "4.4 Results",
+        "matched_pages": [
+          4,
+          5
+        ],
+        "anchor_found_in_text": true
+      }
+    ],
+    "Q04": [
+      {
+        "gold_evidence": {
+          "paper_key": "paperqa",
+          "pdf_page": 4,
+          "section": "3.2",
+          "text_anchor": "with maximal marginal relevance search"
+        },
+        "matched_chunk_index": 11,
+        "matched_chunk_id": "dcdeb6a8-1f78-5506-add8-b500a0d2f68c",
+        "matched_section": "3.2 T OOLS",
+        "matched_pages": [
+          4,
+          5
+        ],
+        "anchor_found_in_text": true
+      },
+      {
+        "gold_evidence": {
+          "paper_key": "paperqa",
+          "pdf_page": 5,
+          "section": "3.2",
+          "text_anchor": "The returned chunks are then sorted by score"
+        },
+        "matched_chunk_index": 11,
+        "matched_chunk_id": "dcdeb6a8-1f78-5506-add8-b500a0d2f68c",
+        "matched_section": "3.2 T OOLS",
+        "matched_pages": [
+          4,
+          5
+        ],
+        "anchor_found_in_text": true
+      }
+    ],
+    "Q05": [
+      {
+        "gold_evidence": {
+          "paper_key": "paperqa",
+          "pdf_page": 7,
+          "section": "Table 2",
+          "text_anchor": "69.5%"
+        },
+        "matched_chunk_index": 20,
+        "matched_chunk_id": "72696375-b5b0-58a0-b257-36cbce873cc4",
+        "matched_section": "5.2 R ESULTS",
+        "matched_pages": [
+          7,
+          7
+        ],
+        "anchor_found_in_text": true
+      },
+      {
+        "gold_evidence": {
+          "paper_key": "paperqa",
+          "pdf_page": 7,
+          "section": "Table 2",
+          "text_anchor": "66.8%"
+        },
+        "matched_chunk_index": 19,
+        "matched_chunk_id": "26cd15e5-5762-57ce-aeb1-be9431cc9ab6",
+        "matched_section": "5.2 R ESULTS",
+        "matched_pages": [
+          6,
+          7
+        ],
+        "anchor_found_in_text": true
+      }
+    ],
+    "Q06": [
+      {
+        "gold_evidence": {
+          "paper_key": "paperqa",
+          "pdf_page": 8,
+          "section": "Table 4",
+          "text_anchor": "For context irrelevance only"
+        },
+        "matched_chunk_index": 23,
+        "matched_chunk_id": "9dbfa7bd-8913-5ce0-8ace-15caab4f5d37",
+        "matched_section": "5.2 R ESULTS",
+        "matched_pages": [
+          8,
+          8
+        ],
+        "anchor_found_in_text": true
+      }
+    ],
+    "Q07": [
+      {
+        "gold_evidence": {
+          "paper_key": "qasper",
+          "pdf_page": 2,
+          "section": "Introduction",
+          "text_anchor": "entire papers"
+        },
+        "matched_chunk_index": 6,
+        "matched_chunk_id": "934bced1-c794-5013-a50a-7e8f3c844b72",
+        "matched_section": "4.4 Results",
+        "matched_pages": [
+          2,
+          2
+        ],
+        "anchor_found_in_text": true
+      },
+      {
+        "gold_evidence": {
+          "paper_key": "paperqa",
+          "pdf_page": 5,
+          "section": "4",
+          "text_anchor": "LitQA thus evaluates"
+        },
+        "matched_chunk_index": 14,
+        "matched_chunk_id": "c9668f0f-864a-5d80-b3a7-266db681f8f1",
+        "matched_section": "4 T HE LITQA D ATASET",
+        "matched_pages": [
+          5,
+          6
+        ],
+        "anchor_found_in_text": true
+      }
+    ],
+    "Q08": [
+      {
+        "gold_evidence": {
+          "paper_key": "qasper",
+          "pdf_page": 3,
+          "section": "2.2",
+          "text_anchor": "Make a binary decision"
+        },
+        "matched_chunk_index": 9,
+        "matched_chunk_id": "73f371fb-1d21-52f6-a9de-81fc63a2b79a",
+        "matched_section": "4.4 Results",
+        "matched_pages": [
+          3,
+          3
+        ],
+        "anchor_found_in_text": true
+      },
+      {
+        "gold_evidence": {
+          "paper_key": "paperqa",
+          "pdf_page": 4,
+          "section": "3.2",
+          "text_anchor": "have enough evidence"
+        },
+        "matched_chunk_index": 10,
+        "matched_chunk_id": "d1d31d5d-3a33-52ed-8ade-22321ad9b6fc",
+        "matched_section": "3.2 T OOLS",
+        "matched_pages": [
+          4,
+          4
+        ],
+        "anchor_found_in_text": true
+      },
+      {
+        "gold_evidence": {
+          "paper_key": "paperqa",
+          "pdf_page": 5,
+          "section": "3.2",
+          "text_anchor": "the context provides insufficient information"
+        },
+        "matched_chunk_index": 12,
+        "matched_chunk_id": "19d3d9e4-7130-5d23-971f-f9dd156215f7",
+        "matched_section": "3.2 T OOLS",
+        "matched_pages": [
+          5,
+          5
+        ],
+        "anchor_found_in_text": true
+      }
+    ],
+    "Q09": [],
+    "Q10": []
+  },
+  "unsupported_questions": [
+    "Q07",
+    "Q08",
+    "Q10"
+  ],
+  "evaluable_questions": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06"
+  ],
+  "timestamp": "2026-12-12T16:52:51Z"
+}
