@@ -74,7 +74,7 @@ def test_upload_endpoint_processes_and_indexes_extracted_document(
         select(IndexingRun).where(IndexingRun.paper_id == payload["id"])
     )
     assert paper.index_status == "indexed"
-    assert payload["indexing_status"] == "complete"
+    assert payload["indexing_status"] == "indexed"
     assert payload["chunk_count"] == 1
     assert len(chunks) == 1
     assert chunks[0].vector_id == chunks[0].id

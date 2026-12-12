@@ -44,6 +44,7 @@ async def upload_paper(
         page_count=len(document.pages),
     )
     chunk_count = index_paper(db=db, paper=paper, document=document)
+    db.refresh(paper)
 
     return {
         "id": paper.id,
@@ -51,7 +52,8 @@ async def upload_paper(
         "filename": paper.filename,
         "page_count": paper.page_count,
         "chunk_count": chunk_count,
-        "indexing_status": "complete",
+        "indexing_status": paper.index_status,
+        "indexing_error": paper.index_error,
         "file_path": paper.file_path,
     }
 

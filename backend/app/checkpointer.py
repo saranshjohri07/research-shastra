@@ -16,6 +16,8 @@ def build_checkpoint_serializer() -> JsonPlusSerializer:
     return JsonPlusSerializer(
         allowed_msgpack_modules=[
             ("backend.app.retrieval.retriever", "RetrievedEvidence"),
+            ("backend.app.schemas.research", "CitationResponse"),
+            ("backend.app.schemas.research", "EvidenceResponse"),
         ]
     )
 

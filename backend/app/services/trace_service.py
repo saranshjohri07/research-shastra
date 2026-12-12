@@ -200,7 +200,7 @@ def iter_graph_execution(
                 seen.add(key)
                 inserted = persist_trace_events(research_run_id, [event], bind=bind)
                 if inserted:
-                    yield _sse_event_type(event), event
+                    yield _sse_event_type(event), inserted[0]
             pending = node_update.get("__interrupt__", [])
             if pending:
                 interrupt_values.extend(pending)
@@ -224,7 +224,7 @@ def iter_graph_execution(
                     research_run_id, [checkpoint_event], bind=bind
                 )
                 if inserted:
-                    yield "checkpoint_required", checkpoint_event
+                    yield "checkpoint_required", inserted[0]
 
     snapshot = graph.get_state(config)
     result = dict(snapshot.values)

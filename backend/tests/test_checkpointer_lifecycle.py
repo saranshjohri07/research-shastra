@@ -5,6 +5,8 @@ from fastapi import FastAPI
 
 import backend.app.main as main_module
 import backend.app.checkpointer as checkpointer_module
+from backend.app.retrieval.retriever import RetrievedEvidence
+from backend.app.schemas.research import CitationResponse, EvidenceResponse
 
 
 def test_build_checkpointer_pool_configuration(monkeypatch):
@@ -182,3 +184,133 @@ def test_health_endpoint_compatibility():
 
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
+
+
+def test_serializer_roundtrip_retrieved_evidence():
+    """Verify RetrievedEvidence dataclass serializes and deserializes correctly."""
+    serializer = checkpointer_module.build_checkpoint_serializer()
+
+    evidence = RetrievedEvidence(
+        evidence_id="E1",
+        chunk_id="chunk-1",
+        paper_id="paper-1",
+        text="Supporting passage.",
+        chunk_index=0,
+        page_start=1,
+        page_end=1,
+        section="Methods",
+        title="Paper",
+        filename="paper.pdf",
+        similarity=0.99,
+    )
+
+    serialized = serializer.dumps_typed(evidence)
+    deserialized = serializer.loads_typed(serialized)
+
+    assert isinstance(deserialized, RetrievedEvidence)
+    assert deserialized.evidence_id == "E1"
+    assert deserialized.chunk_id == "chunk-1"
+    assert deserialized.paper_id == "paper-1"
+    assert deserialized.text == "Supporting passage."
+    assert deserialized.chunk_index == 0
+    assert deserialized.page_start == 1
+    assert deserialized.page_end == 1
+    assert deserialized.section == "Methods"
+    assert deserialized.title == "Paper"
+    assert deserialized.filename == "paper.pdf"
+    assert deserialized.similarity == 0.99
+
+
+def test_serializer_roundtrip_citation_response():
+    """Verify CitationResponse Pydantic model serializes and deserializes correctly."""
+    serializer = checkpointer_module.build_checkpoint_serializer()
+
+    citation = CitationResponse(
+        evidence_id="E1",
+        chunk_id="chunk-1",
+        paper_id="paper-1",
+        title="Paper",
+        filename="paper.pdf",
+        page_start=1,
+        page_end=1,
+        section="Methods",
+    )
+
+    serialized = serializer.dumps_typed(citation)
+    deserialized = serializer.loads_typed(serialized)
+
+    assert isinstance(deserialized, CitationResponse)
+    assert deserialized.evidence_id == "E1"
+    assert deserialized.chunk_id == "chunk-1"
+    assert deserialized.paper_id == "paper-1"
+    assert deserialized.title == "Paper"
+    assert deserialized.filename == "paper.pdf"
+    assert deserialized.page_start == 1
+    assert deserialized.page_end == 1
+    assert deserialized.section == "Methods"
+
+
+def test_serializer_roundtrip_evidence_response():
+    """Verify EvidenceResponse Pydantic model serializes and deserializes correctly."""
+    serializer = checkpointer_module.build_checkpoint_serializer()
+
+    evidence_resp = EvidenceResponse(
+        evidence_id="E1",
+        chunk_id="chunk-1",
+        paper_id="paper-1",
+        chunk_index=0,
+        page_start=1,
+        page_end=1,
+        section="Methods",
+        title="Paper",
+        filename="paper.pdf",
+        similarity=0.99,
+        text="Supporting passage.",
+    )
+
+    serialized = serializer.dumps_typed(evidence_resp)
+    deserialized = serializer.loads_typed(serialized)
+
+    assert isinstance(deserialized, EvidenceResponse)
+    assert deserialized.evidence_id == "E1"
+    assert deserialized.chunk_id == "chunk-1"
+    assert deserialized.paper_id == "paper-1"
+    assert deserialized.chunk_index == 0
+    assert deserialized.page_start == 1
+    assert deserialized.page_end == 1
+    assert deserialized.section == "Methods"
+    assert deserialized.title == "Paper"
+    assert deserialized.filename == "paper.pdf"
+    assert deserialized.similarity == 0.99
+    assert deserialized.text == "Supporting passage."
+
+
+def test_serializer_allowed_modules_configuration():
+    """Verify the serializer is configured with all required model types."""
+    serializer = checkpointer_module.build_checkpoint_serializer()
+
+    # Verify all required types can be serialized/deserialized without "Blocked deserialization" errors
+    # This implicitly tests that they are in the allowed modules
+    from backend.app.retrieval.retriever import RetrievedEvidence
+    from backend.app.schemas.research import CitationResponse, EvidenceResponse
+
+    # Test all three types can be serialized and deserialized correctly
+    retrieved_evidence = RetrievedEvidence(
+        evidence_id="E1", chunk_id="chunk-1", paper_id="paper-1",
+        text="Test", chunk_index=0, page_start=1, page_end=1,
+        section="Methods", title="Paper", filename="paper.pdf", similarity=0.99
+    )
+    citation = CitationResponse(
+        evidence_id="E1", chunk_id="chunk-1", paper_id="paper-1",
+        title="Paper", filename="paper.pdf", page_start=1, page_end=1, section="Methods"
+    )
+    evidence_resp = EvidenceResponse(
+        evidence_id="E1", chunk_id="chunk-1", paper_id="paper-1",
+        chunk_index=0, page_start=1, page_end=1, section="Methods",
+        title="Paper", filename="paper.pdf", similarity=0.99, text="Test"
+    )
+
+    for obj in [retrieved_evidence, citation, evidence_resp]:
+        serialized = serializer.dumps_typed(obj)
+        deserialized = serializer.loads_typed(serialized)
+        assert type(deserialized) is type(obj), f"Expected {type(obj)}, got {type(deserialized)}"

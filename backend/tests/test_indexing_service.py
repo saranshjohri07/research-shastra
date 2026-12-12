@@ -171,6 +171,55 @@ def test_reindexing_failure_can_retry(monkeypatch):
         assert paper.index_status == "indexed"
 
 
+def test_empty_pdf_marked_failed_not_indexed(monkeypatch):
+    """An extracted document with no text must not be marked as indexed."""
+    engine = create_engine("sqlite://")
+    Base.metadata.create_all(engine)
+
+    document = ExtractedDocument(
+        filename="empty.pdf",
+        pages=[DocumentPage(page_number=1, text="")],
+    )
+
+    monkeypatch.setattr(
+        indexing_service,
+        "embed_texts",
+        lambda texts: [[1.0, 0.0] for text in texts],
+    )
+    monkeypatch.setattr(
+        indexing_service,
+        "replace_paper_vectors",
+        lambda paper, chunks, embeddings: None,
+    )
+
+    with Session(engine) as db:
+        paper = Paper(
+            id="paper-empty",
+            title="Empty",
+            filename="empty.pdf",
+            file_path="empty.pdf",
+            page_count=1,
+        )
+        db.add(paper)
+        db.commit()
+
+        count = indexing_service.index_paper(db, paper, document)
+        assert count == 0
+
+        db.refresh(paper)
+        assert paper.index_status == "failed"
+        assert paper.index_error == "No extractable text found in PDF"
+        assert paper.embedding_dimension == 0
+
+        from backend.app.db.models import IndexingRun
+        run = db.scalars(
+            select(IndexingRun).where(IndexingRun.paper_id == paper.id)
+        ).one()
+        assert run.status == "failed"
+        assert run.error == "No extractable text found in PDF"
+        assert run.embedding_dimension == 0
+
+
 def test_reindexing_preserves_stale_chunk_referenced_by_evidence(monkeypatch):
     engine = create_engine("sqlite://")
     Base.metadata.create_all(engine)

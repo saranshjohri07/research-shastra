@@ -19,6 +19,26 @@ def index_paper(
     document: ExtractedDocument,
 ) -> int:
     document_chunks = chunk_document(document)
+    if not document_chunks:
+        settings = get_settings()
+        indexing_run = IndexingRun(
+            paper_id=paper.id,
+            embedding_model=settings.embedding_model,
+            embedding_dimension=0,
+            chunker_version="chunker-v1",
+            status="failed",
+            started_at=datetime.now(timezone.utc),
+            error="No extractable text found in PDF",
+            finished_at=datetime.now(timezone.utc),
+        )
+        db.add(indexing_run)
+        paper.index_status = "failed"
+        paper.index_error = "No extractable text found in PDF"
+        paper.embedding_model = settings.embedding_model
+        paper.embedding_dimension = 0
+        db.commit()
+        return 0
+
     embeddings = embed_texts([chunk.text for chunk in document_chunks])
 
     if len(document_chunks) != len(embeddings):
