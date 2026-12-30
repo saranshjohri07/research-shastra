@@ -1,0 +1,611 @@
+{
+  "dataset_id": "conversation_rewriting_v1",
+  "page_numbering": "1-based PDF pages",
+  "cases": [
+    {
+      "id": "W01",
+      "kind": "standalone",
+      "scope": [
+        "qasper"
+      ],
+      "history": [],
+      "question": "How many questions and papers does QASPER contain?",
+      "expected": {
+        "intent": "Dataset size",
+        "paper_scope": [
+          "qasper"
+        ],
+        "behavior": "answerable",
+        "context": null
+      },
+      "anchors": [
+        {
+          "page": 2,
+          "text": "5,049 questions over 1,585"
+        }
+      ]
+    },
+    {
+      "id": "W02",
+      "kind": "standalone",
+      "scope": [
+        "paperqa"
+      ],
+      "history": [],
+      "question": "How does PaperQA retrieve, diversify and rank evidence?",
+      "expected": {
+        "intent": "Retrieval, diversity and scoring",
+        "paper_scope": [
+          "paperqa"
+        ],
+        "behavior": "answerable",
+        "context": null
+      },
+      "anchors": [
+        {
+          "page": 4,
+          "text": "with maximal marginal relevance search"
+        },
+        {
+          "page": 5,
+          "text": "The returned chunks are then sorted by score"
+        }
+      ]
+    },
+    {
+      "id": "W03",
+      "kind": "standalone",
+      "scope": [
+        "paperqa"
+      ],
+      "history": [],
+      "question": "Which embedding model is used for PaperQA’s 4,000 character chunks?",
+      "expected": {
+        "intent": "Chunk embedding model",
+        "paper_scope": [
+          "paperqa"
+        ],
+        "behavior": "answerable",
+        "context": null
+      },
+      "anchors": [
+        {
+          "page": 4,
+          "text": "4,000 character chunks which are embedded with the text-embedding-ada-002 model"
+        }
+      ]
+    },
+    {
+      "id": "W04",
+      "kind": "standalone",
+      "scope": [
+        "qasper"
+      ],
+      "history": [],
+      "question": "Which questions were QASPER writers instructed not to ask based on the title and abstract?",
+      "expected": {
+        "intent": "Writing restrictions",
+        "paper_scope": [
+          "qasper"
+        ],
+        "behavior": "answerable",
+        "context": null
+      },
+      "anchors": [
+        {
+          "page": 3,
+          "text": "not answerable from the title and abstract"
+        }
+      ]
+    },
+    {
+      "id": "W05",
+      "kind": "standalone",
+      "scope": [
+        "paperqa"
+      ],
+      "history": [],
+      "question": "What is this paper about?",
+      "expected": {
+        "intent": "Overview of the selected study",
+        "paper_scope": [
+          "paperqa"
+        ],
+        "behavior": "answerable",
+        "context": "paperqa"
+      },
+      "anchors": [
+        {
+          "page": 1,
+          "text": "We present PaperQA, a RAG agent for answering questions"
+        }
+      ]
+    },
+    {
+      "id": "W06",
+      "kind": "standalone",
+      "scope": [
+        "paperqa"
+      ],
+      "history": [],
+      "question": "What were the main findings?",
+      "expected": {
+        "intent": "Selected paper conclusions",
+        "paper_scope": [
+          "paperqa"
+        ],
+        "behavior": "answerable",
+        "context": "paperqa"
+      },
+      "anchors": [
+        {
+          "page": 10,
+          "text": "We measured the hallucination rate of citations"
+        }
+      ]
+    },
+    {
+      "id": "W07",
+      "kind": "standalone",
+      "scope": [
+        "paperqa"
+      ],
+      "history": [],
+      "question": "What methodology did they use?",
+      "expected": {
+        "intent": "Selected paper research method",
+        "paper_scope": [
+          "paperqa"
+        ],
+        "behavior": "answerable",
+        "context": "paperqa"
+      },
+      "anchors": [
+        {
+          "page": 4,
+          "text": "The fundamental operations of PaperQA are to find relevant papers"
+        }
+      ]
+    },
+    {
+      "id": "W08",
+      "kind": "standalone",
+      "scope": [
+        "paperqa"
+      ],
+      "history": [],
+      "question": "What was the precise electricity bill for running PaperQA in 2025?",
+      "expected": {
+        "intent": "Unreported operational costs",
+        "paper_scope": [
+          "paperqa"
+        ],
+        "behavior": "unanswerable",
+        "context": null
+      },
+      "anchors": []
+    },
+    {
+      "id": "W09",
+      "kind": "follow_up",
+      "scope": [
+        "paperqa"
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "Describe the PaperQA system.",
+          "scope": [
+            "paperqa"
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "It is a research assistant.",
+          "scope": [
+            "paperqa"
+          ]
+        }
+      ],
+      "question": "What are its limitations?",
+      "expected": {
+        "intent": "PaperQA assumptions",
+        "paper_scope": [
+          "paperqa"
+        ],
+        "behavior": "answerable",
+        "context": "Describe the PaperQA system."
+      },
+      "anchors": [
+        {
+          "page": 9,
+          "text": "information in the underlying papers is correct"
+        }
+      ]
+    },
+    {
+      "id": "W10",
+      "kind": "follow_up",
+      "scope": [
+        "qasper"
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "How were QASPER question writers instructed about the title and abstract?",
+          "scope": [
+            "qasper"
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "I can elaborate on the instructions.",
+          "scope": [
+            "qasper"
+          ]
+        }
+      ],
+      "question": "Explain that further.",
+      "expected": {
+        "intent": "Criteria for writing questions",
+        "paper_scope": [
+          "qasper"
+        ],
+        "behavior": "answerable",
+        "context": "QASPER question writers"
+      },
+      "anchors": [
+        {
+          "page": 3,
+          "text": "not answerable from the title and abstract"
+        }
+      ]
+    },
+    {
+      "id": "W11",
+      "kind": "follow_up",
+      "scope": [
+        "paperqa"
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "What is LitQA?",
+          "scope": [
+            "paperqa"
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "A benchmark.",
+          "scope": [
+            "paperqa"
+          ]
+        },
+        {
+          "role": "user",
+          "content": "Describe the PaperQA gather evidence tool.",
+          "scope": [
+            "paperqa"
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "We discussed retrieval.",
+          "scope": [
+            "paperqa"
+          ]
+        }
+      ],
+      "question": "How does it diversify the returned chunks?",
+      "expected": {
+        "intent": "Diversity during gathering",
+        "paper_scope": [
+          "paperqa"
+        ],
+        "behavior": "answerable",
+        "context": "PaperQA gather evidence tool"
+      },
+      "anchors": [
+        {
+          "page": 4,
+          "text": "with maximal marginal relevance search"
+        }
+      ]
+    },
+    {
+      "id": "W12",
+      "kind": "follow_up",
+      "scope": [
+        "qasper"
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "Describe the work of QASPER answer annotators.",
+          "scope": [
+            "qasper"
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "They read papers.",
+          "scope": [
+            "qasper"
+          ]
+        }
+      ],
+      "question": "What decision did they make before selecting evidence?",
+      "expected": {
+        "intent": "Answerability annotation",
+        "paper_scope": [
+          "qasper"
+        ],
+        "behavior": "answerable",
+        "context": "QASPER answer annotators"
+      },
+      "anchors": [
+        {
+          "page": 3,
+          "text": "Make a binary decision as to whether the ques-"
+        }
+      ]
+    },
+    {
+      "id": "W13",
+      "kind": "follow_up",
+      "scope": [
+        "paperqa"
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "Describe the gather evidence method in PaperQA.",
+          "scope": [
+            "paperqa"
+          ]
+        }
+      ],
+      "question": "How does that method rank the passages?",
+      "expected": {
+        "intent": "Sorting passages by score",
+        "paper_scope": [
+          "paperqa"
+        ],
+        "behavior": "answerable",
+        "context": "gather evidence method"
+      },
+      "anchors": [
+        {
+          "page": 5,
+          "text": "The returned chunks are then sorted by score"
+        }
+      ]
+    },
+    {
+      "id": "W14",
+      "kind": "follow_up",
+      "scope": [
+        "paperqa"
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "Summarize PaperQA's hallucination results.",
+          "scope": [
+            "paperqa"
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "A claim about citations needs checking.",
+          "scope": [
+            "paperqa"
+          ]
+        }
+      ],
+      "question": "What does the previous result say about citations?",
+      "expected": {
+        "intent": "Citation hallucination measurement",
+        "paper_scope": [
+          "paperqa"
+        ],
+        "behavior": "answerable",
+        "context": "PaperQA's hallucination results"
+      },
+      "anchors": [
+        {
+          "page": 10,
+          "text": "We measured the hallucination rate of citations"
+        }
+      ]
+    },
+    {
+      "id": "W15",
+      "kind": "follow_up",
+      "scope": [
+        "paperqa"
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "Explain the relevance scoring prompt for retrieved chunks.",
+          "scope": [
+            "paperqa"
+          ]
+        }
+      ],
+      "question": "Did it use a 1-10 scale, not a 0-1 scale?",
+      "expected": {
+        "intent": "Exact relevance score range",
+        "paper_scope": [
+          "paperqa"
+        ],
+        "behavior": "answerable",
+        "context": "relevance scoring prompt"
+      },
+      "anchors": [
+        {
+          "page": 5,
+          "text": "1-10 on a newline indicating relevance"
+        }
+      ]
+    },
+    {
+      "id": "W16",
+      "kind": "follow_up",
+      "scope": [
+        "paperqa"
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "1. PaperQA tools\n2. LitQA benchmark size",
+          "scope": [
+            "paperqa"
+          ]
+        }
+      ],
+      "question": "Explain the second point.",
+      "expected": {
+        "intent": "LitQA size",
+        "paper_scope": [
+          "paperqa"
+        ],
+        "behavior": "answerable",
+        "context": "LitQA benchmark size"
+      },
+      "anchors": [
+        {
+          "page": 10,
+          "text": "a benchmark of 50 questions that require retrieving information"
+        }
+      ]
+    },
+    {
+      "id": "W17",
+      "kind": "follow_up",
+      "scope": [
+        "paperqa"
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "What is the LitQA benchmark?",
+          "scope": [
+            "paperqa"
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "We discussed LitQA.",
+          "scope": [
+            "paperqa"
+          ]
+        },
+        {
+          "role": "user",
+          "content": "Explain that further.",
+          "scope": [
+            "paperqa"
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "I will focus on the benchmark.",
+          "scope": [
+            "paperqa"
+          ]
+        }
+      ],
+      "question": "What cutoff did they recommend for it?",
+      "expected": {
+        "intent": "LitQA cutoff date",
+        "paper_scope": [
+          "paperqa"
+        ],
+        "behavior": "answerable",
+        "context": "LitQA benchmark"
+      },
+      "anchors": [
+        {
+          "page": 9,
+          "text": "cutoff at September 15, 2023"
+        }
+      ]
+    },
+    {
+      "id": "W18",
+      "kind": "follow_up",
+      "scope": [
+        "paperqa"
+      ],
+      "history": [],
+      "question": "Explain that further.",
+      "expected": {
+        "intent": "Missing antecedent",
+        "paper_scope": [
+          "paperqa"
+        ],
+        "behavior": "clarify",
+        "context": null
+      },
+      "anchors": []
+    },
+    {
+      "id": "W19",
+      "kind": "follow_up",
+      "scope": [
+        "qasper",
+        "paperqa"
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "Compare QASPER and PaperQA.",
+          "scope": [
+            "qasper",
+            "paperqa"
+          ]
+        }
+      ],
+      "question": "What are its limitations?",
+      "expected": {
+        "intent": "Ambiguous paper",
+        "paper_scope": [
+          "qasper",
+          "paperqa"
+        ],
+        "behavior": "clarify",
+        "context": null
+      },
+      "anchors": []
+    },
+    {
+      "id": "W20",
+      "kind": "follow_up",
+      "scope": [
+        "paperqa"
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "Compare the search and gather evidence tools.",
+          "scope": [
+            "paperqa"
+          ]
+        }
+      ],
+      "question": "How does it work?",
+      "expected": {
+        "intent": "Ambiguous tool",
+        "paper_scope": [
+          "paperqa"
+        ],
+        "behavior": "clarify",
+        "context": null
+      },
+      "anchors": []
+    }
+  ]
+}

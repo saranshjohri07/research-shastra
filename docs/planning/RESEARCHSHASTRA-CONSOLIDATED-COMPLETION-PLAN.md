@@ -458,3 +458,55 @@ ResearchShastra must support **isolated, user-specific, persistent research conv
 ---
 
 *This consolidated plan preserves the original 11 phases and 9 sections while integrating the Research Chat persistence requirements, query rewriting for follow-up questions, and all critical audit findings. No application code or configuration has been modified.*
+
+---
+
+## Integration addendum following Phase 3 retrieval evaluation
+
+These are planned requirements within the existing 11 phases and nine platform
+sections. Keep the seven-stage LangGraph workflow. Candidate tools require
+evaluation before adoption. This addendum does not change runtime defaults.
+
+### Phase 4 — Evaluate document structure and evidence coverage
+
+- Compare layout-aware PDF parsing with the existing extraction baseline.
+  Evaluate Docling and PyMuPDF where appropriate. Test scanned documents,
+  OCR accuracy and the effect of layout on citation boundaries.
+- Evaluate structured table extraction with table-based questions. Test
+  retrieval of original figures, charts and diagrams with their captions.
+- Where answers require visual interpretation, evaluate lightweight
+  vision-language options including SmolVLM and Qwen2.5-VL. Evaluate ColPali
+  only when retrieval measurements justify a separate visual retrieval trial.
+- Measure contextual chunk enrichment against unchanged source passages.
+  Allow alternative valid evidence groups and distinguish complete support,
+  partial answers and unsupported questions. Include paper overviews,
+  methodology, findings and questions requiring visual or tabular evidence.
+
+### Phases 5–6 — Integrate retrieval and persistent research
+
+- Integrate the selected retrieval components into the existing seven-stage
+  LangGraph workflow. Preserve Conversation API compatibility and SSE streaming.
+  Persist original questions and effective retrieval queries separately.
+- Use bounded, relevant history including assistant references. Resolve
+  follow-ups such as “explain the second point”. Treat history as context
+  and independently retrieve source evidence for each factual claim.
+- Produce structured answers and preserve the non-blocking evidence checkpoint.
+  Keep conversations, research runs and recovery persistent across restarts.
+- Retain visual provenance with paper ID and version, page, region coordinates
+  where available, figure and table identifiers, captions and source references.
+
+### Phase 7 — Chat-first persistent research workspace
+
+- Present structured Markdown, equations and tables. Embed original figures
+  and charts where available. Make evidence expandable and agent progress
+  collapsible. Link each citation to the correct PDF page and highlight only
+  verified source passages.
+- Support History, rename, refresh and continuation of the same conversation.
+
+### Phases 8–9 — Evaluation, monitoring and deployment
+
+- Break down evaluation by evidence type. Monitor model latency, cost and
+  resource consumption. Assess deployment feasibility and verify fallback
+  behavior when models are unavailable or resource limits are reached.
+- Enforce and test user authorization for original PDFs, page images, extracted
+  figures, tables, visual evidence and all associated asset endpoints.

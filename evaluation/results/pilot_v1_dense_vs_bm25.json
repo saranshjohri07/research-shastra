@@ -1,0 +1,857 @@
+{
+  "sha256": {
+    "evaluation/datasets/pilot_v1.json": "e4817778490b2d90c83801c5ae212caeabd66a0d3c7cf4e0521a5b58fbf746f6",
+    "evaluation/results/gold_evidence_mapping.json": "9bc729922f1ef15a98a1e3b3f862ab5696f55278201538d3545b1092ed95b892"
+  },
+  "model": "BAAI/bge-base-en-v1.5",
+  "bm25_parameters": {
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "top_k": 10,
+  "timing": "One untimed Q01 per method, then Q01-Q06 once each, in-process ms",
+  "dense": {
+    "metrics": {
+      "recall_at_1": 0.25,
+      "recall_at_3": 0.3333333333333333,
+      "recall_at_5": 0.5833333333333334,
+      "recall_at_10": 0.75,
+      "precision_at_1": 0.3333333333333333,
+      "precision_at_3": 0.16666666666666666,
+      "precision_at_5": 0.16666666666666666,
+      "precision_at_10": 0.09999999999999999,
+      "mrr": 0.45138888888888884,
+      "evaluated_questions": 6,
+      "evidence_precision": 0.09999999999999999,
+      "evidence_recall": 0.75,
+      "evidence_f1": 0.17647058823529413,
+      "mean_latency_ms": 65.3176333095568
+    },
+    "results": [
+      {
+        "question_id": "Q01",
+        "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+        "latency_ms": 62.533400021493435,
+        "retrieved_chunks": [
+          {
+            "chunk_id": "0476cd64-3034-584f-b402-68b628dd533d",
+            "score": 0.7253379821777344,
+            "page_start": 4,
+            "page_end": 5
+          },
+          {
+            "chunk_id": "934bced1-c794-5013-a50a-7e8f3c844b72",
+            "score": 0.7225632667541504,
+            "page_start": 2,
+            "page_end": 2
+          },
+          {
+            "chunk_id": "6ec6fcdd-06f4-5bf8-96e4-3feb2fab1792",
+            "score": 0.7199121713638306,
+            "page_start": 3,
+            "page_end": 3
+          },
+          {
+            "chunk_id": "d77ec917-17b1-5803-a218-fdf4c1e7de4a",
+            "score": 0.7175726890563965,
+            "page_start": 1,
+            "page_end": 2
+          },
+          {
+            "chunk_id": "ede6998d-4a97-5b6f-ad0b-1a820cfea19e",
+            "score": 0.7030708193778992,
+            "page_start": 8,
+            "page_end": 8
+          },
+          {
+            "chunk_id": "b357603d-0aee-57f6-ad1f-a832edd2b36e",
+            "score": 0.7021651268005371,
+            "page_start": 4,
+            "page_end": 4
+          },
+          {
+            "chunk_id": "0957ea62-067d-5a08-8310-482dd51d9308",
+            "score": 0.692436695098877,
+            "page_start": 8,
+            "page_end": 9
+          },
+          {
+            "chunk_id": "8090d5ba-901b-526d-84ae-ce3a80c955dd",
+            "score": 0.6811358332633972,
+            "page_start": 9,
+            "page_end": 10
+          },
+          {
+            "chunk_id": "8e19cf41-8c28-51b3-bb01-d14d8c9461c5",
+            "score": 0.678241491317749,
+            "page_start": 5,
+            "page_end": 5
+          },
+          {
+            "chunk_id": "ea04bdde-31bd-53f9-8399-f74646a100ea",
+            "score": 0.6635775566101074,
+            "page_start": 1,
+            "page_end": 1
+          }
+        ]
+      },
+      {
+        "question_id": "Q02",
+        "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+        "latency_ms": 62.17080005444586,
+        "retrieved_chunks": [
+          {
+            "chunk_id": "b357603d-0aee-57f6-ad1f-a832edd2b36e",
+            "score": 0.7521935105323792,
+            "page_start": 4,
+            "page_end": 4
+          },
+          {
+            "chunk_id": "d77ec917-17b1-5803-a218-fdf4c1e7de4a",
+            "score": 0.7481805086135864,
+            "page_start": 1,
+            "page_end": 2
+          },
+          {
+            "chunk_id": "73f371fb-1d21-52f6-a9de-81fc63a2b79a",
+            "score": 0.7437174320220947,
+            "page_start": 3,
+            "page_end": 3
+          },
+          {
+            "chunk_id": "0476cd64-3034-584f-b402-68b628dd533d",
+            "score": 0.7327414751052856,
+            "page_start": 4,
+            "page_end": 5
+          },
+          {
+            "chunk_id": "1383dbad-0706-576d-9356-9c5f3c0efcd5",
+            "score": 0.7318052053451538,
+            "page_start": 8,
+            "page_end": 8
+          },
+          {
+            "chunk_id": "0957ea62-067d-5a08-8310-482dd51d9308",
+            "score": 0.7302199602127075,
+            "page_start": 8,
+            "page_end": 9
+          },
+          {
+            "chunk_id": "934bced1-c794-5013-a50a-7e8f3c844b72",
+            "score": 0.7274598479270935,
+            "page_start": 2,
+            "page_end": 2
+          },
+          {
+            "chunk_id": "be14cbdb-e954-5a0e-88dd-4807e54ce8ff",
+            "score": 0.7256007194519043,
+            "page_start": 3,
+            "page_end": 3
+          },
+          {
+            "chunk_id": "8090d5ba-901b-526d-84ae-ce3a80c955dd",
+            "score": 0.7194069623947144,
+            "page_start": 9,
+            "page_end": 10
+          },
+          {
+            "chunk_id": "6ec6fcdd-06f4-5bf8-96e4-3feb2fab1792",
+            "score": 0.7145740389823914,
+            "page_start": 3,
+            "page_end": 3
+          }
+        ]
+      },
+      {
+        "question_id": "Q03",
+        "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+        "latency_ms": 65.75239996891469,
+        "retrieved_chunks": [
+          {
+            "chunk_id": "0476cd64-3034-584f-b402-68b628dd533d",
+            "score": 0.7768062949180603,
+            "page_start": 4,
+            "page_end": 5
+          },
+          {
+            "chunk_id": "9da739f4-df64-5b96-a32a-b3322a0cf51f",
+            "score": 0.7634648680686951,
+            "page_start": 5,
+            "page_end": 5
+          },
+          {
+            "chunk_id": "d4131c70-468a-56d6-a6b7-5cc55a8d53fe",
+            "score": 0.7334943413734436,
+            "page_start": 7,
+            "page_end": 7
+          },
+          {
+            "chunk_id": "b357603d-0aee-57f6-ad1f-a832edd2b36e",
+            "score": 0.7330564260482788,
+            "page_start": 4,
+            "page_end": 4
+          },
+          {
+            "chunk_id": "6ec6fcdd-06f4-5bf8-96e4-3feb2fab1792",
+            "score": 0.7311477065086365,
+            "page_start": 3,
+            "page_end": 3
+          },
+          {
+            "chunk_id": "934bced1-c794-5013-a50a-7e8f3c844b72",
+            "score": 0.7242072224617004,
+            "page_start": 2,
+            "page_end": 2
+          },
+          {
+            "chunk_id": "3f20239c-b41e-523d-9868-f11658413094",
+            "score": 0.7203450202941895,
+            "page_start": 7,
+            "page_end": 8
+          },
+          {
+            "chunk_id": "d77ec917-17b1-5803-a218-fdf4c1e7de4a",
+            "score": 0.7083534598350525,
+            "page_start": 1,
+            "page_end": 2
+          },
+          {
+            "chunk_id": "8e19cf41-8c28-51b3-bb01-d14d8c9461c5",
+            "score": 0.7034033536911011,
+            "page_start": 5,
+            "page_end": 5
+          },
+          {
+            "chunk_id": "d34fb5a0-dcd6-5610-add5-9714eebe4b38",
+            "score": 0.6979597806930542,
+            "page_start": 1,
+            "page_end": 1
+          }
+        ]
+      },
+      {
+        "question_id": "Q04",
+        "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+        "latency_ms": 64.15190000552684,
+        "retrieved_chunks": [
+          {
+            "chunk_id": "b22daa1f-1623-5e1b-b7db-0d720c3355f6",
+            "score": 0.8131333589553833,
+            "page_start": 4,
+            "page_end": 4
+          },
+          {
+            "chunk_id": "fac58b28-8e27-5d03-bb8e-7c5b8911b16e",
+            "score": 0.7817202806472778,
+            "page_start": 19,
+            "page_end": 19
+          },
+          {
+            "chunk_id": "d1d31d5d-3a33-52ed-8ade-22321ad9b6fc",
+            "score": 0.7690538763999939,
+            "page_start": 4,
+            "page_end": 4
+          },
+          {
+            "chunk_id": "a57a8e63-79a0-5ca9-a5bd-190c171439d5",
+            "score": 0.7680416703224182,
+            "page_start": 9,
+            "page_end": 9
+          },
+          {
+            "chunk_id": "125fc9c9-dd8e-5d6f-9123-5bd50ff7b195",
+            "score": 0.7665891647338867,
+            "page_start": 6,
+            "page_end": 6
+          },
+          {
+            "chunk_id": "cee7da63-4d2b-5d7f-bb8e-bd5b7a6efd3c",
+            "score": 0.7657620310783386,
+            "page_start": 9,
+            "page_end": 9
+          },
+          {
+            "chunk_id": "720e1fce-700b-5831-ab59-fedd4abe6336",
+            "score": 0.7624558210372925,
+            "page_start": 2,
+            "page_end": 2
+          },
+          {
+            "chunk_id": "cb8a495b-9838-59a3-ae8d-c49321942615",
+            "score": 0.7576988339424133,
+            "page_start": 10,
+            "page_end": 10
+          },
+          {
+            "chunk_id": "fb6d1769-38c5-5c69-a703-630d8e6e2b22",
+            "score": 0.7575826644897461,
+            "page_start": 18,
+            "page_end": 19
+          },
+          {
+            "chunk_id": "26cd15e5-5762-57ce-aeb1-be9431cc9ab6",
+            "score": 0.7525359988212585,
+            "page_start": 6,
+            "page_end": 7
+          }
+        ]
+      },
+      {
+        "question_id": "Q05",
+        "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+        "latency_ms": 68.23669990990311,
+        "retrieved_chunks": [
+          {
+            "chunk_id": "26cd15e5-5762-57ce-aeb1-be9431cc9ab6",
+            "score": 0.8180728554725647,
+            "page_start": 6,
+            "page_end": 7
+          },
+          {
+            "chunk_id": "a57a8e63-79a0-5ca9-a5bd-190c171439d5",
+            "score": 0.7671074867248535,
+            "page_start": 9,
+            "page_end": 9
+          },
+          {
+            "chunk_id": "125fc9c9-dd8e-5d6f-9123-5bd50ff7b195",
+            "score": 0.7667765617370605,
+            "page_start": 6,
+            "page_end": 6
+          },
+          {
+            "chunk_id": "72696375-b5b0-58a0-b257-36cbce873cc4",
+            "score": 0.759615421295166,
+            "page_start": 7,
+            "page_end": 7
+          },
+          {
+            "chunk_id": "87513912-3ee0-5085-aad1-53837834b94f",
+            "score": 0.7572841644287109,
+            "page_start": 7,
+            "page_end": 7
+          },
+          {
+            "chunk_id": "c9668f0f-864a-5d80-b3a7-266db681f8f1",
+            "score": 0.751624584197998,
+            "page_start": 5,
+            "page_end": 6
+          },
+          {
+            "chunk_id": "720e1fce-700b-5831-ab59-fedd4abe6336",
+            "score": 0.7452576756477356,
+            "page_start": 2,
+            "page_end": 2
+          },
+          {
+            "chunk_id": "cee7da63-4d2b-5d7f-bb8e-bd5b7a6efd3c",
+            "score": 0.7420381307601929,
+            "page_start": 9,
+            "page_end": 9
+          },
+          {
+            "chunk_id": "f950db47-5e7b-5efa-8cb3-6cf74848dbc0",
+            "score": 0.7361178398132324,
+            "page_start": 6,
+            "page_end": 6
+          },
+          {
+            "chunk_id": "4b13b590-dd2b-52b9-8086-d599908ffa93",
+            "score": 0.7295160293579102,
+            "page_start": 7,
+            "page_end": 8
+          }
+        ]
+      },
+      {
+        "question_id": "Q06",
+        "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+        "latency_ms": 69.06059989705682,
+        "retrieved_chunks": [
+          {
+            "chunk_id": "eac71a2f-6ca1-5ee7-96fb-67764a73ccfd",
+            "score": 0.8235929608345032,
+            "page_start": 8,
+            "page_end": 8
+          },
+          {
+            "chunk_id": "c2f4941f-e6b7-5c0e-931c-da5977494bf6",
+            "score": 0.7797131538391113,
+            "page_start": 8,
+            "page_end": 9
+          },
+          {
+            "chunk_id": "125fc9c9-dd8e-5d6f-9123-5bd50ff7b195",
+            "score": 0.7735031843185425,
+            "page_start": 6,
+            "page_end": 6
+          },
+          {
+            "chunk_id": "26cd15e5-5762-57ce-aeb1-be9431cc9ab6",
+            "score": 0.7597851157188416,
+            "page_start": 6,
+            "page_end": 7
+          },
+          {
+            "chunk_id": "fac58b28-8e27-5d03-bb8e-7c5b8911b16e",
+            "score": 0.7579694390296936,
+            "page_start": 19,
+            "page_end": 19
+          },
+          {
+            "chunk_id": "a57a8e63-79a0-5ca9-a5bd-190c171439d5",
+            "score": 0.7511856555938721,
+            "page_start": 9,
+            "page_end": 9
+          },
+          {
+            "chunk_id": "cb8a495b-9838-59a3-ae8d-c49321942615",
+            "score": 0.740379273891449,
+            "page_start": 10,
+            "page_end": 10
+          },
+          {
+            "chunk_id": "9dbfa7bd-8913-5ce0-8ace-15caab4f5d37",
+            "score": 0.7320477366447449,
+            "page_start": 8,
+            "page_end": 8
+          },
+          {
+            "chunk_id": "46151d4c-45b7-532f-8f9d-816839e18438",
+            "score": 0.7284755706787109,
+            "page_start": 1,
+            "page_end": 1
+          },
+          {
+            "chunk_id": "cee7da63-4d2b-5d7f-bb8e-bd5b7a6efd3c",
+            "score": 0.7179247736930847,
+            "page_start": 9,
+            "page_end": 9
+          }
+        ]
+      }
+    ]
+  },
+  "bm25": {
+    "metrics": {
+      "recall_at_1": 0.25,
+      "recall_at_3": 0.4166666666666667,
+      "recall_at_5": 0.5833333333333334,
+      "recall_at_10": 0.75,
+      "precision_at_1": 0.3333333333333333,
+      "precision_at_3": 0.16666666666666666,
+      "precision_at_5": 0.13333333333333333,
+      "precision_at_10": 0.09999999999999999,
+      "mrr": 0.4685185185185185,
+      "evaluated_questions": 6,
+      "evidence_precision": 0.09999999999999999,
+      "evidence_recall": 0.75,
+      "evidence_f1": 0.17647058823529413,
+      "mean_latency_ms": 12.893099958697954
+    },
+    "results": [
+      {
+        "question_id": "Q01",
+        "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+        "latency_ms": 11.354699963703752,
+        "retrieved_chunks": [
+          {
+            "chunk_id": "0957ea62-067d-5a08-8310-482dd51d9308",
+            "score": 7.202810903924233,
+            "page_start": 8,
+            "page_end": 9
+          },
+          {
+            "chunk_id": "2d53c3bf-c5dc-5963-9d22-8a7083e938c9",
+            "score": 7.202331750221482,
+            "page_start": 9,
+            "page_end": 9
+          },
+          {
+            "chunk_id": "ede6998d-4a97-5b6f-ad0b-1a820cfea19e",
+            "score": 5.225167479124645,
+            "page_start": 8,
+            "page_end": 8
+          },
+          {
+            "chunk_id": "8090d5ba-901b-526d-84ae-ce3a80c955dd",
+            "score": 4.914684361309818,
+            "page_start": 9,
+            "page_end": 10
+          },
+          {
+            "chunk_id": "d77ec917-17b1-5803-a218-fdf4c1e7de4a",
+            "score": 4.901586433081281,
+            "page_start": 1,
+            "page_end": 2
+          },
+          {
+            "chunk_id": "1383dbad-0706-576d-9356-9c5f3c0efcd5",
+            "score": 4.778620343000679,
+            "page_start": 8,
+            "page_end": 8
+          },
+          {
+            "chunk_id": "934bced1-c794-5013-a50a-7e8f3c844b72",
+            "score": 4.749261766493916,
+            "page_start": 2,
+            "page_end": 2
+          },
+          {
+            "chunk_id": "ea04bdde-31bd-53f9-8399-f74646a100ea",
+            "score": 3.8002762769408736,
+            "page_start": 1,
+            "page_end": 1
+          },
+          {
+            "chunk_id": "6ec6fcdd-06f4-5bf8-96e4-3feb2fab1792",
+            "score": 3.659878959174348,
+            "page_start": 3,
+            "page_end": 3
+          },
+          {
+            "chunk_id": "5c1906fc-d0f0-5439-a6c1-6fa968788d62",
+            "score": 3.3125620220118264,
+            "page_start": 5,
+            "page_end": 5
+          }
+        ]
+      },
+      {
+        "question_id": "Q02",
+        "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+        "latency_ms": 10.793900000862777,
+        "retrieved_chunks": [
+          {
+            "chunk_id": "be14cbdb-e954-5a0e-88dd-4807e54ce8ff",
+            "score": 10.620802754310972,
+            "page_start": 3,
+            "page_end": 3
+          },
+          {
+            "chunk_id": "d77ec917-17b1-5803-a218-fdf4c1e7de4a",
+            "score": 6.271236591181774,
+            "page_start": 1,
+            "page_end": 2
+          },
+          {
+            "chunk_id": "a0a21704-d8f6-5227-a54c-3f53d8a74714",
+            "score": 6.25968908511952,
+            "page_start": 2,
+            "page_end": 2
+          },
+          {
+            "chunk_id": "1383dbad-0706-576d-9356-9c5f3c0efcd5",
+            "score": 5.5413531027938525,
+            "page_start": 8,
+            "page_end": 8
+          },
+          {
+            "chunk_id": "0957ea62-067d-5a08-8310-482dd51d9308",
+            "score": 5.263335721299726,
+            "page_start": 8,
+            "page_end": 9
+          },
+          {
+            "chunk_id": "ea04bdde-31bd-53f9-8399-f74646a100ea",
+            "score": 5.161457155145851,
+            "page_start": 1,
+            "page_end": 1
+          },
+          {
+            "chunk_id": "9b69a81c-ffff-5121-8701-3e77ff183016",
+            "score": 4.855664812537238,
+            "page_start": 7,
+            "page_end": 7
+          },
+          {
+            "chunk_id": "b357603d-0aee-57f6-ad1f-a832edd2b36e",
+            "score": 4.729610680276161,
+            "page_start": 4,
+            "page_end": 4
+          },
+          {
+            "chunk_id": "73f371fb-1d21-52f6-a9de-81fc63a2b79a",
+            "score": 4.534121519866406,
+            "page_start": 3,
+            "page_end": 3
+          },
+          {
+            "chunk_id": "2d53c3bf-c5dc-5963-9d22-8a7083e938c9",
+            "score": 4.1948367010749505,
+            "page_start": 9,
+            "page_end": 9
+          }
+        ]
+      },
+      {
+        "question_id": "Q03",
+        "paper_id": "174197a6-3a61-40de-a554-39b96c6b9ca3",
+        "latency_ms": 9.99179994687438,
+        "retrieved_chunks": [
+          {
+            "chunk_id": "0476cd64-3034-584f-b402-68b628dd533d",
+            "score": 6.343250228916259,
+            "page_start": 4,
+            "page_end": 5
+          },
+          {
+            "chunk_id": "9b69a81c-ffff-5121-8701-3e77ff183016",
+            "score": 6.125522732387519,
+            "page_start": 7,
+            "page_end": 7
+          },
+          {
+            "chunk_id": "d4131c70-468a-56d6-a6b7-5cc55a8d53fe",
+            "score": 6.11059848294856,
+            "page_start": 7,
+            "page_end": 7
+          },
+          {
+            "chunk_id": "8e19cf41-8c28-51b3-bb01-d14d8c9461c5",
+            "score": 5.8714788210679165,
+            "page_start": 5,
+            "page_end": 5
+          },
+          {
+            "chunk_id": "934bced1-c794-5013-a50a-7e8f3c844b72",
+            "score": 5.832359099347921,
+            "page_start": 2,
+            "page_end": 2
+          },
+          {
+            "chunk_id": "3f20239c-b41e-523d-9868-f11658413094",
+            "score": 5.605064136944255,
+            "page_start": 7,
+            "page_end": 8
+          },
+          {
+            "chunk_id": "2d53c3bf-c5dc-5963-9d22-8a7083e938c9",
+            "score": 5.513326813341667,
+            "page_start": 9,
+            "page_end": 9
+          },
+          {
+            "chunk_id": "0957ea62-067d-5a08-8310-482dd51d9308",
+            "score": 5.503459582235982,
+            "page_start": 8,
+            "page_end": 9
+          },
+          {
+            "chunk_id": "7749b7d6-dfd0-5bc5-8ec7-6ad80c472cea",
+            "score": 5.492679593587549,
+            "page_start": 6,
+            "page_end": 6
+          },
+          {
+            "chunk_id": "9da739f4-df64-5b96-a32a-b3322a0cf51f",
+            "score": 5.002623730764858,
+            "page_start": 5,
+            "page_end": 5
+          }
+        ]
+      },
+      {
+        "question_id": "Q04",
+        "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+        "latency_ms": 15.478399931453168,
+        "retrieved_chunks": [
+          {
+            "chunk_id": "210aa983-3fc4-555d-a387-04dd2bad6850",
+            "score": 5.889223297189832,
+            "page_start": 3,
+            "page_end": 3
+          },
+          {
+            "chunk_id": "87513912-3ee0-5085-aad1-53837834b94f",
+            "score": 5.569884345718104,
+            "page_start": 7,
+            "page_end": 7
+          },
+          {
+            "chunk_id": "46151d4c-45b7-532f-8f9d-816839e18438",
+            "score": 5.13326351349986,
+            "page_start": 1,
+            "page_end": 1
+          },
+          {
+            "chunk_id": "fac58b28-8e27-5d03-bb8e-7c5b8911b16e",
+            "score": 4.9332255878152695,
+            "page_start": 19,
+            "page_end": 19
+          },
+          {
+            "chunk_id": "9dbfa7bd-8913-5ce0-8ace-15caab4f5d37",
+            "score": 4.742502773847651,
+            "page_start": 8,
+            "page_end": 8
+          },
+          {
+            "chunk_id": "125fc9c9-dd8e-5d6f-9123-5bd50ff7b195",
+            "score": 4.308548389543817,
+            "page_start": 6,
+            "page_end": 6
+          },
+          {
+            "chunk_id": "720e1fce-700b-5831-ab59-fedd4abe6336",
+            "score": 4.21863458842447,
+            "page_start": 2,
+            "page_end": 2
+          },
+          {
+            "chunk_id": "d1d31d5d-3a33-52ed-8ade-22321ad9b6fc",
+            "score": 4.13960103749135,
+            "page_start": 4,
+            "page_end": 4
+          },
+          {
+            "chunk_id": "b22daa1f-1623-5e1b-b7db-0d720c3355f6",
+            "score": 4.101270304505119,
+            "page_start": 4,
+            "page_end": 4
+          },
+          {
+            "chunk_id": "0f07d797-8544-5e79-963f-aa5133e53dc3",
+            "score": 4.063227340787824,
+            "page_start": 2,
+            "page_end": 3
+          }
+        ]
+      },
+      {
+        "question_id": "Q05",
+        "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+        "latency_ms": 16.21019991580397,
+        "retrieved_chunks": [
+          {
+            "chunk_id": "26cd15e5-5762-57ce-aeb1-be9431cc9ab6",
+            "score": 11.793705231292444,
+            "page_start": 6,
+            "page_end": 7
+          },
+          {
+            "chunk_id": "87513912-3ee0-5085-aad1-53837834b94f",
+            "score": 10.445511048737082,
+            "page_start": 7,
+            "page_end": 7
+          },
+          {
+            "chunk_id": "cb8a495b-9838-59a3-ae8d-c49321942615",
+            "score": 9.200424478168669,
+            "page_start": 10,
+            "page_end": 10
+          },
+          {
+            "chunk_id": "210aa983-3fc4-555d-a387-04dd2bad6850",
+            "score": 8.238223410472282,
+            "page_start": 3,
+            "page_end": 3
+          },
+          {
+            "chunk_id": "eac71a2f-6ca1-5ee7-96fb-67764a73ccfd",
+            "score": 8.187124838071691,
+            "page_start": 8,
+            "page_end": 8
+          },
+          {
+            "chunk_id": "72696375-b5b0-58a0-b257-36cbce873cc4",
+            "score": 7.868378548486587,
+            "page_start": 7,
+            "page_end": 7
+          },
+          {
+            "chunk_id": "4b13b590-dd2b-52b9-8086-d599908ffa93",
+            "score": 7.162694829849659,
+            "page_start": 7,
+            "page_end": 8
+          },
+          {
+            "chunk_id": "451385cc-e416-56b2-837a-d0363ad3908f",
+            "score": 6.9144622302717265,
+            "page_start": 10,
+            "page_end": 10
+          },
+          {
+            "chunk_id": "c9668f0f-864a-5d80-b3a7-266db681f8f1",
+            "score": 6.7638507497800635,
+            "page_start": 5,
+            "page_end": 6
+          },
+          {
+            "chunk_id": "46151d4c-45b7-532f-8f9d-816839e18438",
+            "score": 6.42665207173412,
+            "page_start": 1,
+            "page_end": 1
+          }
+        ]
+      },
+      {
+        "question_id": "Q06",
+        "paper_id": "a85c69e3-9358-469c-9244-d878e4108260",
+        "latency_ms": 13.529599993489683,
+        "retrieved_chunks": [
+          {
+            "chunk_id": "eac71a2f-6ca1-5ee7-96fb-67764a73ccfd",
+            "score": 18.05673983267106,
+            "page_start": 8,
+            "page_end": 8
+          },
+          {
+            "chunk_id": "9dbfa7bd-8913-5ce0-8ace-15caab4f5d37",
+            "score": 11.441785919242347,
+            "page_start": 8,
+            "page_end": 8
+          },
+          {
+            "chunk_id": "87513912-3ee0-5085-aad1-53837834b94f",
+            "score": 9.773959172754877,
+            "page_start": 7,
+            "page_end": 7
+          },
+          {
+            "chunk_id": "26cd15e5-5762-57ce-aeb1-be9431cc9ab6",
+            "score": 8.087930979180786,
+            "page_start": 6,
+            "page_end": 7
+          },
+          {
+            "chunk_id": "dbda884d-1de3-5316-a4c5-6e5d05faee20",
+            "score": 7.364154467841224,
+            "page_start": 20,
+            "page_end": 20
+          },
+          {
+            "chunk_id": "46151d4c-45b7-532f-8f9d-816839e18438",
+            "score": 7.184965140190311,
+            "page_start": 1,
+            "page_end": 1
+          },
+          {
+            "chunk_id": "cb8a495b-9838-59a3-ae8d-c49321942615",
+            "score": 6.701097670536749,
+            "page_start": 10,
+            "page_end": 10
+          },
+          {
+            "chunk_id": "c2f4941f-e6b7-5c0e-931c-da5977494bf6",
+            "score": 6.631890287415046,
+            "page_start": 8,
+            "page_end": 9
+          },
+          {
+            "chunk_id": "fac58b28-8e27-5d03-bb8e-7c5b8911b16e",
+            "score": 5.913191762136321,
+            "page_start": 19,
+            "page_end": 19
+          },
+          {
+            "chunk_id": "c8da3039-f81b-5581-bdce-b399046475a3",
+            "score": 5.428934464935235,
+            "page_start": 19,
+            "page_end": 19
+          }
+        ]
+      }
+    ]
+  }
+}
